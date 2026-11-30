@@ -23,6 +23,29 @@
   --panel-w:340px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+#syncBtn.err{color:#ff8a80;border-color:#ff8a80}
+#syncBtn.spin{animation:sySp 1s linear infinite}
+@keyframes sySp{to{transform:rotate(360deg)}}
+.sy-cv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sy-cv>div{border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.85rem;line-height:1.45}
+.sy-cv .a{border-color:#2e9e5b}.sy-cv .b{border-color:#d64545}
+.sy-cv b{display:block;font-size:.92rem}
+.sy-leg{font-size:.8rem;color:var(--ink-faint);margin-bottom:8px}
+.sy-dv{border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-height:50vh;overflow:auto;font-size:.92rem;line-height:1.5;background:var(--bg)}
+.sy-dv .ln{padding:2px 0;white-space:pre-wrap;word-break:break-word}
+.sy-dv .ln.eq{opacity:.55}
+.sy-dv .ln.chg{border-left:3px solid #e6c84a;padding-left:6px;margin-left:-9px}
+.sy-dv ins,.sy-leg ins{background:#c9f2d6;color:#0b4d22;text-decoration:none;border-radius:3px;padding:0 1px}
+.sy-dv del,.sy-leg del{background:#ffd5d5;color:#7a1111;border-radius:3px;padding:0 1px}
+.sy-btns{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.sy-btns button{text-align:left;padding:10px 12px;font-family:inherit;font-size:.92rem;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);cursor:pointer}
+.sy-btns .ka{border-color:#2e9e5b}.sy-btns .kb{border-color:#d64545}
+.sy-row{padding:9px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.sy-row:hover{background:var(--bg)}
+.sy-f label{display:block;font-size:.85rem;color:var(--ink-soft);margin-bottom:10px}
+.sy-f input{display:block;width:100%;margin-top:4px}
+.sy-note{font-size:.82rem;color:var(--ink-faint);line-height:1.5}
+@media (max-width:640px){.sy-cv{grid-template-columns:1fr}}
 body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overscroll-behavior:none;}
 
 /* HEADER */
@@ -456,10 +479,13 @@ mark{background:#ffe08a;color:var(--ink);border-radius:2px;padding:0 1px;}
         <button onclick="toolsMenuAction('dup')">🔍 Znajdź duplikaty</button>
         <button onclick="toolsMenuAction('merge')">⛓ Scal hasła (ręcznie)</button>
         <button onclick="toolsMenuAction('showMerged')">🏷 Pokaż scalone z duplikatów</button>
+        <button onclick="toolsMenuAction('cfl')" id="cflMenuItem" style="display:none">⚠ Konflikty wersji</button>
+        <button onclick="toolsMenuAction('sync')">⇅ Synchronizacja z serwerem…</button>
       </div>
     </div>
     <button class="hbtn hbtn-ghost" onclick="openImport()" title="Import">↓ Imp.</button>
     <button class="hbtn hbtn-ghost" onclick="exportData()" title="Eksport">↑ Eksp.</button>
+    <button class="hbtn hbtn-ghost" id="syncBtn" style="display:none" onclick="syncNow(true)" title="Synchronizacja z serwerem">⇅</button>
     <button class="hbtn hbtn-ghost" onclick="softRefresh()" title="Odśwież widok (bez internetu)">↺</button>
     <button class="hbtn hbtn-ghost" onclick="hardRefresh()" title="Odśwież (z internetem pobiera najnowszą wersję)">🔄</button>
   </div>
@@ -477,6 +503,7 @@ mark{background:#ffe08a;color:var(--ink);border-radius:2px;padding:0 1px;}
 <div class="stats-bar">
   <span id="statsTotal">Ładowanie bazy danych…</span>
   <span id="stats-found"></span>
+  <span id="cflBadge" onclick="cflListModal()" style="display:none;cursor:pointer;background:#fff4c2;color:#5a4400;border:1px solid #e6c84a;border-radius:10px;padding:0 8px;font-weight:600"></span>
 </div>
 
 <!-- SIDE PANEL -->
@@ -690,7 +717,7 @@ mark{background:#ffe08a;color:var(--ink);border-radius:2px;padding:0 1px;}
 // ═══════════════════════════════════════════════════════════
 // IndexedDB
 // ═══════════════════════════════════════════════════════════
-const DB_NAME='SlownikDB', DB_VER=1, STORE='entries';
+const DB_NAME='SlownikDB', DB_VER=2, STORE='entries';
 let db=null;
 
 function openDB(){
@@ -703,16 +730,17 @@ function openDB(){
         s.createIndex('headword','headword',{unique:false});
         s.createIndex('lang','lang',{unique:false});
       }
+      if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');
     };
     r.onsuccess=e=>{db=e.target.result;res(db);};
     r.onerror=e=>rej(e.target.error);
   });
 }
 function dbGetAll(){return new Promise((res)=>{const tx=db.transaction(STORE,'readonly');tx.objectStore(STORE).getAll().onsuccess=e=>res(e.target.result);});}
-function dbPut(entry){return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(entry).onsuccess=()=>res();tx.onerror=e=>rej(e.target.error);});}
-function dbDelete(id){return new Promise((res)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id).onsuccess=()=>res();});}
-function dbClear(){return new Promise((res)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear().onsuccess=()=>res();});}
-async function dbBulkPut(entries,onProgress){
+function _dbPut(entry){return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(entry).onsuccess=()=>res();tx.onerror=e=>rej(e.target.error);});}
+function _dbDelete(id){return new Promise((res)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id).onsuccess=()=>res();});}
+function _dbClear(){return new Promise((res)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear().onsuccess=()=>res();});}
+async function _dbBulkPut(entries,onProgress){
   const CHUNK=500;
   for(let i=0;i<entries.length;i+=CHUNK){
     const chunk=entries.slice(i,i+CHUNK);
@@ -726,6 +754,31 @@ async function dbBulkPut(entries,onProgress){
     await new Promise(r=>setTimeout(r,0));
   }
 }
+
+// Zapisy z aplikacji: oznacz kto/kiedy zmienił i zapamiętaj zmianę do synchronizacji
+function stampE(e){e._t=Date.now();e._by=DEV;}
+// hasło i informacja „do wysłania” zapisują się razem, w jednej operacji – nic nie zginie przy zamknięciu aplikacji
+function dbTx(put,delId){
+  return new Promise((res,rej)=>{
+    const stores=syOn()?[STORE,'kv']:[STORE];const t=db.transaction(stores,'readwrite');
+    if(put)t.objectStore(STORE).put(put);else t.objectStore(STORE).delete(delId);
+    if(syOn()){syMark(put?put.id:delId,!put,true);t.objectStore('kv').put(syPend,'pend');t.objectStore('kv').put(sy,'sync');}
+    t.oncomplete=()=>{if(syOn()){clearTimeout(syTimer);syTimer=setTimeout(()=>syncNow(false),8000);}res();};
+    t.onerror=()=>rej(t.error);
+  });
+}
+async function dbPut(entry){stampE(entry);await dbTx(entry,null);}
+async function dbDelete(id){await dbTx(null,id);}
+async function dbBulkPut(entries,onProgress){entries.forEach(stampE);await _dbBulkPut(entries,onProgress);entries.forEach(e=>syMark(e.id,false,true));sySavePend();}
+async function dbClear(){
+  const ids=await new Promise(res=>{const r=db.transaction(STORE,'readonly').objectStore(STORE).getAllKeys();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>res([]);});
+  await _dbClear();ids.forEach(id=>syMark(id,true,true));sySavePend();
+}
+function kvGet(k){return new Promise(res=>{try{const r=db.transaction('kv','readonly').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res(undefined);}catch(e){res(undefined);}});}
+function kvPut(pairs){return new Promise((res,rej)=>{const t=db.transaction('kv','readwrite'),st=t.objectStore('kv');for(const [k,v] of pairs)st.put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);});}
+const DEV=(()=>{const u=navigator.userAgent,ph=/Android|iPhone|iPad|Mobile/i.test(u);
+  const br=/Edg\//.test(u)?'Edge':/Firefox\//.test(u)?'Firefox':/SamsungBrowser/.test(u)?'Samsung':/Chrome\//.test(u)?'Chrome':'przeglądarka';
+  return (ph?'telefon':'komputer')+' – '+br;})();
 
 // ═══════════════════════════════════════════════════════════
 // STATE
@@ -747,6 +800,7 @@ async function init(){
   setProgress(40,'Wczytywanie haseł…');
   allEntries=await dbGetAll();
   allEntries.sort((a,b)=>a.headword.localeCompare(b.headword,undefined,{sensitivity:'base'}));
+  await syLoad();
   setProgress(90,`Załadowano ${allEntries.length} haseł…`);
   await new Promise(r=>setTimeout(r,100));
   if(allEntries.length===0)await loadSampleData();
@@ -755,6 +809,9 @@ async function init(){
   renderList();
   const lm=document.getElementById('loadingMsg');
   if(lm)lm.style.display='none';
+  syUi();
+  if(syOn())setTimeout(()=>syncNow(false),1500);
+  else if(location.hostname.endsWith('.ts.net'))setTimeout(syncSettings,800);
 }
 function setProgress(pct,label){
   const f=document.getElementById('progressFill'),l=document.getElementById('progressLabel');
@@ -1914,6 +1971,8 @@ function toolsMenuAction(what){
   if(what==='dup') openDuplicates();
   else if(what==='merge') openMergeMode();
   else if(what==='showMerged') showMergedFromDup();
+  else if(what==='sync') syncSettings();
+  else if(what==='cfl') cflListModal();
 }
 document.addEventListener('click', e => {
   if (!e.target.closest('[onclick="toggleToolsMenu()"]') &&
@@ -1975,6 +2034,270 @@ function dismissToast(){
 }
 
 
+
+// ═══════════════════════════════════════════════════════════
+// SYNCHRONIZACJA Z SERWEREM DOMOWYM (jak w Notatniku)
+// Każde hasło synchronizuje się osobno. Konflikt powstaje tylko wtedy,
+// gdy TO SAMO hasło zmieniono na dwóch urządzeniach przed synchronizacją.
+// ═══════════════════════════════════════════════════════════
+const SY_SKEY='slownik_sync_settings';
+let sySet={};try{sySet=JSON.parse(localStorage.getItem(SY_SKEY))||{};}catch(e){}
+let sy={seq:0,ctr:0,last:0},syRevs={},syPend={},syCfl={};
+let syBusy=false,syTimer=null,syErr='',syWaitUntil=0,syPendT=null;
+const syOn=()=>!!(sySet.on&&sySet.url&&sySet.key&&db);
+async function syLoad(){
+  const [a,b,c,d]=await Promise.all([kvGet('sync'),kvGet('revs'),kvGet('pend'),kvGet('cfl')]);
+  if(a)sy=Object.assign(sy,a);if(b)syRevs=b;if(c)syPend=c;if(d)syCfl=d;
+}
+function syMark(id,del,quiet){
+  if(!syOn())return;
+  syPend['e:'+id]=del?'del:'+(++sy.ctr):++sy.ctr;
+  if(!quiet)sySavePend();
+}
+function sySavePend(){
+  if(!syOn())return;
+  clearTimeout(syPendT);syPendT=setTimeout(()=>kvPut([['pend',syPend],['sync',sy]]).catch(()=>{}),300);
+  clearTimeout(syTimer);syTimer=setTimeout(()=>syncNow(false),8000);
+}
+function syStable(o){if(Array.isArray(o))return '['+o.map(syStable).join(',')+']';if(o&&typeof o==='object')return '{'+Object.keys(o).filter(k=>k!=='_t'&&k!=='_by').sort().map(k=>JSON.stringify(k)+':'+syStable(o[k])).join(',')+'}';return JSON.stringify(o===undefined?null:o);}
+const sySame=(a,b)=>syStable(a)===syStable(b);
+async function syFetch(path,body){
+  const base=sySet.url.replace(/\/+$/,'');
+  const u=base+'/api/slownik/'+path+(path.includes('?')?'&':'?')+'k='+encodeURIComponent(sySet.key);
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),body||path.startsWith('pull')?180000:30000);
+  try{
+    const r=await fetch(u,{method:body?'POST':'GET',headers:body?{'Content-Type':'text/plain;charset=UTF-8'}:{},body:body?JSON.stringify(body):undefined,signal:ctl.signal,cache:'no-store'});
+    let j;try{j=await r.json();}catch(e){if(!r.ok)j={};else throw new Error('połączenie przerwane w trakcie przesyłania – spróbuj ponownie');}
+    if(!r.ok)throw new Error(r.status===401?'zły klucz synchronizacji':r.status===503?'sejf na serwerze jest zamknięty':(j.error||('błąd '+r.status)));
+    return j;
+  }catch(e){
+    if(e.name==='AbortError')throw new Error(body?'wysyłanie trwało za długo (słabe połączenie?)':'serwer nie odpowiada');
+    if(e instanceof TypeError)throw new Error('brak połączenia z serwerem (sprawdź Tailscale)');
+    throw e;
+  }finally{clearTimeout(t);}
+}
+async function syRetry(fn){let err;for(let t=0;t<3;t++){try{return await fn();}catch(e){err=e;if(/klucz|sejf/.test(e.message))break;await new Promise(z=>setTimeout(z,1500*(t+1)));}}throw err;}
+async function syPullAll(since){
+  const docs=[];let from=since,top=since;
+  for(let i=0;i<10000;i++){
+    const r=await syRetry(()=>syFetch('pull?since='+from));
+    if(!r||!Array.isArray(r.docs))throw new Error('niepełna odpowiedź serwera');
+    docs.push(...r.docs);top=r.seq;syUi('pobieranie… '+docs.length);
+    if(!r.more)break;from=r.next;
+  }
+  return {seq:top,docs};
+}
+function syRefreshView(){
+  allEntries.sort((a,b)=>(a.headword||'').localeCompare(b.headword||'',undefined,{sensitivity:'base'}));
+  const si=document.getElementById('searchInput');onSearch(si?si.value:'');updateStats();cflUi();
+}
+/* zastosuj zmiany z serwera; zwraca liczbę nowych konfliktów */
+async function syApply(docs){
+  const byId=new Map(allEntries.map(e=>[e.id,e]));
+  const puts=new Map(),dels=new Set();let nc=0;
+  for(const d of docs){
+    if(!d.k.startsWith('e:'))continue;
+    const id=d.k.slice(2),p=syPend[d.k],loc=byId.get(id);
+    syRevs[d.k]=d.rev;
+    if(p===undefined){                       // tu bez zmian – bierz z serwera
+      if(d.deleted){if(loc)dels.add(id);}else puts.set(id,d.v);
+      continue;
+    }
+    const ldel=typeof p==='string';
+    if(d.deleted){if(ldel)delete syPend[d.k];continue;}            // usunięte tu i tam / tu zmienione – zostaje tutejsze
+    if(ldel){delete syPend[d.k];puts.set(id,d.v);continue;}         // tu usunięte, tam zmienione – przywróć
+    if(!loc||sySame(loc,d.v)){delete syPend[d.k];if(!loc)puts.set(id,d.v);continue;}
+    // to samo hasło zmienione na obu urządzeniach
+    const remNewer=(d.v._t||0)>(loc._t||0);
+    syCfl[id]={other:remNewer?loc:d.v,at:Date.now()};nc++;
+    if(remNewer){delete syPend[d.k];puts.set(id,d.v);}              // nowsza z serwera zostaje główną
+  }
+  if(puts.size)await _dbBulkPut([...puts.values()]);
+  for(const id of dels)await _dbDelete(id);
+  if(puts.size||dels.size){
+    allEntries=allEntries.filter(e=>!dels.has(e.id)&&!puts.has(e.id)).concat([...puts.values()]);
+    syRefreshView();
+  }
+  return nc;
+}
+function syUi(t,err){
+  const b=document.getElementById('syncBtn');if(!b)return;
+  b.style.display=syOn()?'':'none';b.classList.toggle('err',!!err);
+  b.title='Synchronizacja z serwerem: '+(t||(sy.last?'ostatnio '+new Date(sy.last).toLocaleString('pl-PL'):'jeszcze nie było'));
+}
+async function syncNow(manual){
+  if(!syOn()){if(manual)syncSettings();return;}
+  if(!manual&&(Date.now()<syWaitUntil||navigator.onLine===false))return;
+  if(syBusy)return;syBusy=true;const b=document.getElementById('syncBtn');b.classList.add('spin');syUi('trwa…');
+  let nc=0;
+  try{
+    const first=!sy.seq&&!Object.keys(syRevs).length;
+    let pulled=await syPullAll(sy.seq);
+    let docs=pulled.docs.filter(d=>(syRevs[d.k]||0)<d.rev);
+    if(first&&docs.length){
+      const n=docs.filter(d=>d.k.startsWith('e:')&&!d.deleted).length;
+      const rep=confirm('Na serwerze jest już słownik z innego urządzenia ('+n+' haseł).\n\nOK = ZASTĄP słownik na tym urządzeniu wersją z serwera (zalecane, gdy to drugie urządzenie).\nAnuluj = POŁĄCZ hasła z obu miejsc.');
+      if(rep){
+        const ents=docs.filter(d=>d.k.startsWith('e:')&&!d.deleted).map(d=>d.v);
+        await _dbClear();await _dbBulkPut(ents);
+        syRevs={};for(const d of docs)syRevs[d.k]=d.rev;syPend={};syCfl={};
+        sy.seq=pulled.seq;sy.last=Date.now();
+        await kvPut([['revs',syRevs],['pend',syPend],['cfl',syCfl],['sync',sy]]);
+        allEntries=ents;syRefreshView();syUi();toast('✓ Słownik pobrany z serwera: '+ents.length+' haseł',6000);return;
+      }
+      allEntries.forEach(e=>syMark(e.id,false,true));
+    }else if(first){
+      // pusty serwer: wyślij hasła z tego urządzenia – ale nie same przykładowe hasła z pierwszego uruchomienia
+      const SAMPLE=['en blamasje','en kneik','en teknikalitet','что упало то пропало','in saecula saeculorum'];
+      const onlySample=allEntries.length<=SAMPLE.length&&allEntries.every(e=>SAMPLE.includes(e.headword));
+      if(!onlySample)allEntries.forEach(e=>syMark(e.id,false,true));
+    }
+    for(let round=0;round<4;round++){
+      if(docs.length)nc+=await syApply(docs);
+      sy.seq=Math.max(sy.seq,pulled.seq||0);
+      const keys=Object.keys(syPend);if(!keys.length)break;
+      const byId=new Map(allEntries.map(e=>[e.id,e]));
+      const conf=[];let batch=[],size=0,snap={},sent=0;
+      const flush=async()=>{
+        if(!batch.length)return;
+        const r=await syRetry(()=>syFetch('push',{docs:batch}));
+        for(const o of r.ok){syRevs[o.k]=o.rev;if(syPend[o.k]===snap[o.k])delete syPend[o.k];}
+        conf.push(...r.conflicts);sent+=batch.length;batch=[];size=0;
+        if(keys.length>200)syUi('wysyłanie… '+sent+' / '+keys.length);
+        await kvPut([['revs',syRevs],['pend',syPend],['sync',sy]]);
+      };
+      for(const k of keys){
+        snap[k]=syPend[k];let d;
+        if(typeof syPend[k]==='string')d={k,base:syRevs[k]||0,deleted:true};
+        else{const e=byId.get(k.slice(2));if(!e){delete syPend[k];continue;}d={k,base:syRevs[k]||0,v:e};}
+        const n=JSON.stringify(d).length;if(size+n>1.5e6)await flush();batch.push(d);size+=n;
+      }
+      await flush();
+      if(!conf.length)break;
+      docs=conf.map(c=>({k:c.k,rev:c.rev,deleted:c.deleted,v:c.v}));pulled={seq:0};
+    }
+    sy.last=Date.now();syWaitUntil=0;syErr='';
+    await kvPut([['revs',syRevs],['pend',syPend],['cfl',syCfl],['sync',sy]]);
+    syUi('zsynchronizowano '+new Date().toLocaleTimeString('pl-PL'));cflUi();
+    if(nc)toast('⚠ '+(nc===1?'Jedno hasło było zmienione':'Hasła ('+nc+') były zmienione')+' na dwóch urządzeniach – kliknij ⚠ na pasku, aby wybrać wersję.',8000);
+    else if(manual)toast('✓ Zsynchronizowano z serwerem');
+  }catch(e){
+    syErr=e.message;syUi('błąd – '+e.message,true);
+    syWaitUntil=Date.now()+(/Tailscale|nie odpowiada/.test(e.message)?120000:30000);
+    if(manual)alert('Synchronizacja nie powiodła się: '+e.message);
+  }finally{syBusy=false;b.classList.remove('spin');}
+}
+setInterval(()=>{if(document.visibilityState==='visible'&&syOn())syncNow(false);},120000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&syOn()&&Date.now()-sy.last>30000)syncNow(false);});
+
+// --- proste okno
+function syModal(title,body,foot){
+  let o=document.getElementById('syModal');
+  if(!o){o=document.createElement('div');o.className='overlay';o.id='syModal';document.body.append(o);o.addEventListener('click',e=>{if(e.target===o)closeModal('syModal');});}
+  o.innerHTML=`<div class="modal" style="max-width:820px"><div class="m-head"><span class="m-title">${esc(title)}</span><button class="m-close" onclick="closeModal('syModal')">✕</button></div><div class="m-body">${body}</div>${foot?`<div class="m-foot">${foot}</div>`:''}</div>`;
+  openModal('syModal');return o;
+}
+function syncSettings(){
+  const url=sySet.url||(location.hostname.endsWith('.ts.net')?location.origin:'https://serwer.tail51ec1c.ts.net');
+  const o=syModal('Synchronizacja z serwerem domowym',`<div class="sy-f">
+    <label>Adres serwera<input class="fi" id="syUrl" value="${esc(url)}" autocomplete="off"></label>
+    <label>Klucz synchronizacji (ten sam co w Notatniku)<input class="fi" id="syKey" value="${esc(sySet.key||'')}" autocomplete="off"></label>
+    <p class="sy-note">Działa, gdy na tym urządzeniu jest włączony Tailscale. Hasła zostają też na urządzeniu, więc bez połączenia wszystko działa normalnie, a zsynchronizuje się później. Pozostaw klucz pusty, aby wyłączyć synchronizację.${syErr?'<br><b>Ostatni błąd:</b> '+esc(syErr):''}</p></div>`,
+    `<button class="btn btn-muted" onclick="closeModal('syModal')">Anuluj</button><button class="btn btn-accent" id="syOk">Zapisz</button>`);
+  o.querySelector('#syOk').onclick=()=>{
+    const u=o.querySelector('#syUrl').value.trim(),k=o.querySelector('#syKey').value.trim();
+    sySet={url:u,key:k,on:!!(u&&k)};try{localStorage.setItem(SY_SKEY,JSON.stringify(sySet));}catch(e){}
+    closeModal('syModal');syUi();if(sySet.on)syncNow(true);
+  };
+}
+
+// --- konflikty: lista, porównanie, wybór
+function cflUi(){
+  const n=Object.keys(syCfl).length,bd=document.getElementById('cflBadge'),mi=document.getElementById('cflMenuItem');
+  if(bd){bd.style.display=n?'':'none';bd.textContent='⚠ '+n+' '+(n===1?'konflikt wersji':n<5?'konflikty wersji':'konfliktów wersji');}
+  if(mi){mi.style.display=n?'':'none';mi.textContent='⚠ Konflikty wersji ('+n+')';}
+}
+function cflListModal(){
+  const ids=Object.keys(syCfl);if(!ids.length){toast('Brak konfliktów');return;}
+  const o=syModal('Konflikty wersji',`<p class="sy-note" style="margin-bottom:8px">Te hasła zmieniono w tym samym czasie na dwóch urządzeniach. Kliknij hasło, aby porównać wersje i wybrać właściwą.</p>`+
+    ids.map(id=>{const e=allEntries.find(x=>x.id===id)||syCfl[id].other;return `<div class="sy-row" data-id="${esc(id)}"><b>${esc(e.headword)}</b> <small style="color:var(--ink-faint)">${esc(LANG_LABELS[e.lang]||e.lang||'')}</small></div>`;}).join(''),
+    `<button class="btn btn-muted" onclick="closeModal('syModal')">Zamknij</button>`);
+  o.querySelectorAll('.sy-row').forEach(r=>r.onclick=()=>cflCompare(r.dataset.id));
+}
+function entryLines(e){
+  if(!e)return [];
+  const L=['Hasło: '+(e.headword||''),'Język: '+(LANG_LABELS[e.lang]||e.lang||'')];
+  if(e.translation)L.push('Tłumaczenie: '+e.translation);
+  if(e.description)L.push('Opis: '+e.description);
+  (e.examples||[]).forEach(x=>L.push('Przykład: '+x.text+(x.translation?' — '+x.translation:'')));
+  (e.meanings||[]).forEach((m,i)=>{L.push('Znaczenie '+(i+1)+': '+m.text+(m.translation?' — '+m.translation:''));(m.examples||[]).forEach(x=>L.push('   przykład: '+x.text+(x.translation?' — '+x.translation:'')));});
+  (e.fields||[]).forEach(f=>L.push((f.label||'pole')+': '+(f.value||'')));
+  L.push('Sprawdzone: '+(e.checked?'tak':'nie'));
+  return L;
+}
+function lcsDiff(a,b,lim){
+  let s=0;while(s<a.length&&s<b.length&&a[s]===b[s])s++;
+  let e=0;while(e<a.length-s&&e<b.length-s&&a[a.length-1-e]===b[b.length-1-e])e++;
+  const A=a.slice(s,a.length-e),B=b.slice(s,b.length-e),n=A.length,m=B.length,out=[];
+  for(let i=0;i<s;i++)out.push({t:'=',v:a[i]});
+  if(n&&m&&n*m<=(lim||4e6)){
+    const T=[];for(let i=0;i<=n;i++)T.push(new Uint32Array(m+1));
+    for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i][j]=A[i]===B[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+    let i=0,j=0;
+    while(i<n&&j<m){if(A[i]===B[j]){out.push({t:'=',v:A[i]});i++;j++;}else if(T[i+1][j]>=T[i][j+1])out.push({t:'-',v:A[i++]});else out.push({t:'+',v:B[j++]});}
+    while(i<n)out.push({t:'-',v:A[i++]});while(j<m)out.push({t:'+',v:B[j++]});
+  }else{A.forEach(v=>out.push({t:'-',v}));B.forEach(v=>out.push({t:'+',v}));}
+  for(let i=a.length-e;i<a.length;i++)out.push({t:'=',v:a[i]});
+  return out;
+}
+function wordDiffHtml(a,b){
+  const sp=x=>x.split(/(\s+|[.,;:!?()„”"«»–-])/).filter(y=>y);
+  return lcsDiff(sp(a),sp(b),1e6).map(o=>o.t==='='?esc(o.v):o.t==='+'?`<ins>${esc(o.v)}</ins>`:`<del>${esc(o.v)}</del>`).join('');
+}
+function diffHtml(oldE,newE){
+  const ops=lcsDiff(entryLines(oldE),entryLines(newE));let html='',k=0,n=0;
+  while(k<ops.length){
+    if(ops[k].t==='='){html+=`<div class="ln eq">${esc(ops[k].v)}</div>`;k++;continue;}
+    const dl=[],ad=[];while(k<ops.length&&ops[k].t!=='='){(ops[k].t==='-'?dl:ad).push(ops[k].v);k++;}
+    n++;
+    for(let i=0;i<Math.max(dl.length,ad.length);i++){
+      if(i<dl.length&&i<ad.length)html+=`<div class="ln chg">${wordDiffHtml(dl[i],ad[i])}</div>`;
+      else if(i<dl.length)html+=`<div class="ln chg"><del>${esc(dl[i])}</del></div>`;
+      else html+=`<div class="ln chg"><ins>${esc(ad[i])}</ins></div>`;
+    }
+  }
+  return {html,n};
+}
+function cflCompare(id){
+  const c=syCfl[id];if(!c)return;
+  const cur=allEntries.find(x=>x.id===id),oth=c.other;
+  const done=msg=>{delete syCfl[id];kvPut([['cfl',syCfl]]).catch(()=>{});cflUi();closeModal('syModal');syRefreshView();toast(msg);if(Object.keys(syCfl).length)setTimeout(cflListModal,400);};
+  const when=x=>x&&x._t?new Date(x._t).toLocaleString('pl-PL',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}):'czas nieznany';
+  if(!cur){
+    const o=syModal('Konflikt wersji: '+(oth.headword||''),`<p style="line-height:1.6">To hasło zostało w międzyczasie <b>usunięte</b>. Druga wersja (zmieniona ${esc(when(oth))}, ${esc(oth._by||'urządzenie nieznane')}):</p><div class="sy-dv">${entryLines(oth).map(l=>`<div class="ln">${esc(l)}</div>`).join('')}</div>
+      <div class="sy-btns"><button class="kb" id="cR">Przywróć to hasło</button><button id="cD">Zostaw usunięte</button></div>`);
+    o.querySelector('#cR').onclick=async()=>{const e=Object.assign({},oth);await dbPut(e);allEntries.push(e);done('✓ Hasło przywrócone');};
+    o.querySelector('#cD').onclick=()=>done('✓ Hasło zostaje usunięte');
+    return;
+  }
+  const curNewer=(cur._t||0)>=(oth._t||0),A=curNewer?cur:oth,B=curNewer?oth:cur;
+  const d=diffHtml(B,A);
+  const o=syModal('Porównanie dwóch wersji hasła',`
+    <div class="sy-cv"><div class="a"><b>Wersja A – NOWSZA</b>zmieniona ${esc(when(A))}<br>${esc(A._by||'urządzenie nieznane')}</div>
+    <div class="b"><b>Wersja B – starsza</b>zmieniona ${esc(when(B))}<br>${esc(B._by||'urządzenie nieznane')}</div></div>
+    <p class="sy-leg"><ins>zielone</ins> = jest tylko w nowszej (A) · <del>czerwone, przekreślone</del> = jest tylko w starszej (B)${d.n?' · <b>'+d.n+' '+(d.n===1?'miejsce różni się':d.n<5?'miejsca się różnią':'miejsc się różni')+'</b>':''}</p>
+    <div class="sy-dv">${d.html}</div>
+    <div class="sy-btns"><button class="ka" id="cA">✓ Zostaw wersję A (nowszą) – usuń B</button><button class="kb" id="cB">✓ Zostaw wersję B (starszą) – usuń A</button>
+    <button id="cAB">Zostaw obie jako osobne hasła</button><button id="cL">Zamknij – zdecyduję później</button></div>`);
+  const keep=async x=>{
+    if(x!==cur){const e=Object.assign({},x,{id});await dbPut(e);const i=allEntries.findIndex(y=>y.id===id);if(i>=0)allEntries[i]=e;}
+    done('✓ Zostawiono wybraną wersję');
+  };
+  o.querySelector('#cA').onclick=()=>keep(A);
+  o.querySelector('#cB').onclick=()=>{if(confirm('Zostawić STARSZĄ wersję (B) i usunąć nowszą (A)?'))keep(B);};
+  o.querySelector('#cAB').onclick=async()=>{const e=Object.assign({},oth,{id:genId()});await dbPut(e);allEntries.push(e);done('✓ Obie wersje zostały jako osobne hasła');};
+  o.querySelector('#cL').onclick=()=>closeModal('syModal');
+}
 
 function softRefresh(){
   // Just re-render the list without clearing cache or reloading page
