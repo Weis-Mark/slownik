@@ -461,7 +461,7 @@ mark{background:#ffe08a;color:var(--ink);border-radius:2px;padding:0 1px;}
     <button class="hbtn hbtn-ghost" onclick="openImport()" title="Import">↓ Imp.</button>
     <button class="hbtn hbtn-ghost" onclick="exportData()" title="Eksport">↑ Eksp.</button>
     <button class="hbtn hbtn-ghost" onclick="softRefresh()" title="Odśwież widok (bez internetu)">↺</button>
-    <button class="hbtn hbtn-ghost" onclick="hardRefresh()" title="Pełne odświeżenie (wymaga internetu)">🔄</button>
+    <button class="hbtn hbtn-ghost" onclick="hardRefresh()" title="Odśwież (z internetem pobiera najnowszą wersję)">🔄</button>
   </div>
 </header>
 
@@ -1985,18 +1985,17 @@ function softRefresh(){
 }
 
 function hardRefresh(){
-  if('serviceWorker' in navigator){
-    navigator.serviceWorker.getRegistrations().then(regs=>{
-      regs.forEach(reg=>reg.unregister());
-    });
+  // Bez internetu nie kasujemy zapisanej kopii – inaczej słownik by się nie otworzył.
+  if(!navigator.onLine){
+    toast('Brak internetu – otwieram zapisaną wersję');
+    setTimeout(()=>window.location.reload(), 300);
+    return;
   }
-  // Clear caches
-  if('caches' in window){
-    caches.keys().then(keys=>{
-      keys.forEach(key=>caches.delete(key));
-    });
-  }
-  setTimeout(()=>window.location.reload(true), 300);
+  // Z internetem: pobierz najnowszą wersję z GitHuba (baza haseł zostaje nietknięta).
+  const upd = ('serviceWorker' in navigator)
+    ? navigator.serviceWorker.getRegistrations().then(regs=>Promise.all(regs.map(r=>r.update().catch(()=>{}))))
+    : Promise.resolve();
+  upd.catch(()=>{}).then(()=>setTimeout(()=>window.location.reload(), 300));
 }
 
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}
