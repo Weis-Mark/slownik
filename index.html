@@ -485,7 +485,7 @@ mark{background:#ffe08a;color:var(--ink);border-radius:2px;padding:0 1px;}
     </div>
     <button class="hbtn hbtn-ghost" onclick="openImport()" title="Import">↓ Imp.</button>
     <button class="hbtn hbtn-ghost" onclick="exportData()" title="Eksport">↑ Eksp.</button>
-    <button class="hbtn hbtn-ghost" id="syncBtn" style="display:none" onclick="syncNow(true)" title="Synchronizacja z serwerem">⇅</button>
+    <button class="hbtn hbtn-ghost" id="syncBtn" onclick="syncNow(true)" title="Synchronizacja z serwerem">⇅</button>
     <button class="hbtn hbtn-ghost" onclick="softRefresh()" title="Odśwież widok (bez internetu)">↺</button>
     <button class="hbtn hbtn-ghost" onclick="hardRefresh()" title="Odśwież (z internetem pobiera najnowszą wersję)">🔄</button>
   </div>
@@ -2122,7 +2122,7 @@ async function syApply(docs){
 }
 function syUi(t,err){
   const b=document.getElementById('syncBtn');if(!b)return;
-  b.style.display=syOn()?'':'none';b.classList.toggle('err',!!err);
+  b.style.display='';b.style.opacity=syOn()?'':'.55';b.classList.toggle('err',!!err);
   b.title='Synchronizacja z serwerem: '+(t||(sy.last?'ostatnio '+new Date(sy.last).toLocaleString('pl-PL'):'jeszcze nie było'));
 }
 async function syncNow(manual){
