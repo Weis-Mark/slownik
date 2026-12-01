@@ -1,7 +1,7 @@
 // Słownik – praca offline (tak samo jak w Notatniku).
 // Najpierw sieć (żeby aktualizacje z GitHuba docierały od razu),
 // a gdy brak internetu – ostatnia zapisana wersja aplikacji. Hasła są w bazie przeglądarki, nie tutaj.
-const CACHE = "slownik-app-v5";
+const CACHE = "slownik-app-v6";
 const FONTS = "slownik-czcionki-v1";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 

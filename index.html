@@ -2567,7 +2567,8 @@ function parseBlock(block){
   }
   for(const P of topPar)e.meanings.push({text:parInner(P),translation:'',examples:[]});
 
-  let cur=null,lastEx=null;const nums=[];
+  // przykłady pod wyjaśnieniem w nawiasie należą do tego wyjaśnienia
+  let cur=e.meanings.length?e.meanings[e.meanings.length-1]:null,lastEx=null;const nums=[];
   const addEx=ex=>{(cur?cur.examples:e.examples).push(ex);lastEx=ex;};
   for(const L of rest){
     const t=L.text;
@@ -2584,7 +2585,7 @@ function parseBlock(block){
       if(lastEx&&!lastEx.translation){lastEx.translation='('+inner+')';continue;}
       if(cur&&!cur.examples.length){cur.text+=' — '+inner;continue;}
       if(cur){cur.examples.push({text:'('+inner+')',translation:''});continue;}
-      e.meanings.push({text:inner,translation:'',examples:[]});lastEx=null;continue;
+      cur={text:inner,translation:'',examples:[]};e.meanings.push(cur);lastEx=null;continue;
     }
     const d=splitDash(L);
     if(d.dash&&d.byBold){addEx({text:d.left,translation:d.right});continue;}
