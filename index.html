@@ -449,6 +449,66 @@ mark{background:#ffe08a;color:var(--ink);border-radius:2px;padding:0 1px;}
   .h-btns::-webkit-scrollbar{display:none;}
   .hbtn{padding:6px 8px;font-size:0.7rem;}
 }
+
+/* ── Wklejanie nowych haseł ── */
+.pz-ov{display:none;position:fixed;inset:0;background:rgba(26,18,8,.6);z-index:250;align-items:stretch;justify-content:center;padding:12px}
+.pz-ov.open{display:flex}
+.pz-box{background:var(--paper);border-radius:10px;width:100%;max-width:1200px;display:flex;flex-direction:column;max-height:100%;box-shadow:0 8px 40px rgba(0,0,0,.35)}
+.pz-box .m-body{flex:1;overflow:auto;min-height:0}
+#pzInput{min-height:46vh;border:1.5px dashed var(--line);border-radius:8px;padding:12px 14px;background:#fff;font-size:.95rem;line-height:1.5;outline:none;overflow-wrap:anywhere}
+#pzInput:focus{border-color:var(--accent2)}
+#pzInput:empty:before{content:'Kliknij tutaj i wklej (Ctrl+V) hasła skopiowane z notatnika – razem z pogrubieniami.';color:var(--ink-faint);font-style:italic}
+#pzInput b,.pz-src b,.pz-orig-b b{font-weight:700;color:#000}
+.pz-draft{display:none;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#fff4c2;border:1px solid #e6c84a;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:.9rem}
+.pz-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:.92rem}
+.pz-top .pz-b.on{background:#a15c00;color:#fff;border-color:#a15c00}
+.pz-item{border:1px solid var(--line);border-left:5px solid #3a8a3a;border-radius:8px;margin-bottom:12px;background:#fff;overflow:hidden}
+.pz-item.warn{border-left-color:#e0a100;background:#fffdf5}
+.pz-item.skip{opacity:.5;border-left-color:#999}
+.pz-ih{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--bg)}
+.pz-no{font-size:.75rem;color:var(--ink-faint);min-width:22px}
+.pz-ihw{font-family:'Libre Baskerville',serif;font-weight:700;font-size:.98rem;flex:1;min-width:120px}
+.pz-wb{background:#ffe7a3;color:#6b4a00;border-radius:10px;padding:1px 8px;font-size:.75rem;font-weight:700}
+.pz-sb{background:#ddd;border-radius:10px;padding:1px 8px;font-size:.75rem}
+.pz-ib{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pz-b{font-family:'Source Sans 3',sans-serif;font-size:.8rem;border:1px solid var(--line);background:#fff;border-radius:5px;padding:3px 8px;cursor:pointer;color:var(--ink-soft)}
+.pz-b:hover{border-color:var(--accent2);color:var(--accent)}
+.pz-lang{font-size:.8rem;padding:3px 4px;border:1px solid var(--line);border-radius:5px;background:#fff}
+.pz-w,.pz-inf{margin:0;padding:6px 10px 6px 28px;font-size:.84rem;line-height:1.45}
+.pz-w{color:#7a4f00;background:#fff6d6}
+.pz-inf{color:#3d5a80;background:#eef4fb}
+.pz-cols{display:grid;grid-template-columns:1fr 1fr}
+.pz-col{padding:8px 10px;min-width:0}
+.pz-col+.pz-col{border-left:1px dashed var(--line)}
+.pz-ct{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pz-src{font-size:.88rem;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+.pz-src.editing{border:1.5px solid var(--accent2);border-radius:6px;padding:6px 8px;background:#fffefa;outline:none;min-height:60px}
+.pz-eb{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.pz-pv{font-size:.88rem;line-height:1.45;overflow-wrap:anywhere}
+.pz-pv-hw{font-family:'Libre Baskerville',serif;font-weight:700}
+.pz-pv-tr{color:var(--accent);margin-bottom:4px}
+.pz-empty{color:var(--ink-faint);font-style:italic}
+.pz-pv-sec{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);margin:6px 0 2px}
+.pz-pv-m{margin:3px 0 5px}
+.pz-pv-n{font-weight:700;color:var(--accent);margin-right:2px}
+.pz-pv-n.sub{margin-left:14px}
+.pz-pv-ex{font-style:italic;border-left:2px solid var(--line);padding-left:7px;margin:2px 0 2px 12px}
+.pz-pv-ext{font-style:normal;color:var(--ink-soft);font-size:.84rem}
+.pz-pv-f{font-size:.84rem;color:var(--ink-soft);margin-top:4px}
+.pz-foot{flex-wrap:wrap;align-items:center}
+.pz-foot label{font-size:.85rem;color:var(--ink-soft);margin-right:auto;display:flex;gap:6px;align-items:center}
+.pz-bt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.pz-btb{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.card.is-pending{border-left:4px solid #e08a00}
+.card-pend-badge{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#8a4b00;background:#ffe3b8;padding:1px 6px;border-radius:10px;margin-top:2px}
+.panel-item.is-pending{border-left:3px solid #e08a00}
+#pendBadge{cursor:pointer;background:#ffe3b8;color:#7a4100;border:1px solid #e0a35a;border-radius:10px;padding:0 8px;font-weight:600;white-space:nowrap}
+#pendBadge.on{background:#e08a00;color:#fff;border-color:#e08a00}
+.pz-orig{margin-top:10px;border:1px dashed #e0a35a;border-radius:6px;background:#fffaf2;font-size:.85rem}
+.pz-orig summary{cursor:pointer;padding:4px 8px;color:#8a4b00;font-size:.78rem}
+.pz-orig-b{padding:4px 10px 8px;line-height:1.45}
+.meaning-n-in{width:52px;font-size:.78rem;padding:2px 4px;border:1px solid var(--line);border-radius:4px;margin-left:6px}
+@media(max-width:760px){.pz-cols{grid-template-columns:1fr}.pz-col+.pz-col{border-left:none;border-top:1px dashed var(--line)}.pz-ov{padding:0}.pz-box{border-radius:0}}
 </style>
 </head>
 <body>
@@ -469,6 +529,7 @@ mark{background:#ffe08a;color:var(--ink);border-radius:2px;padding:0 1px;}
         <button onclick="toggleLangFilter('en')"><span id="lf-en">○</span> 🇬🇧 Angielski</button>
         <button onclick="toggleLangFilter('la')"><span id="lf-la">○</span> 🏛 Łacina</button>
         <button onclick="toggleLangFilter('de')"><span id="lf-de">○</span> 🇩🇪 Niemiecki</button>
+        <button onclick="toggleLangFilter('fr')"><span id="lf-fr">○</span> 🇫🇷 Francuski</button>
         <button onclick="clearLangFilter()" style="border-top:1px solid rgba(255,255,255,.15);margin-top:4px;padding-top:8px;opacity:.7;">✕ Wyczyść</button>
       </div>
     </div>
@@ -476,6 +537,8 @@ mark{background:#ffe08a;color:var(--ink);border-radius:2px;padding:0 1px;}
     <div style="position:relative;">
       <button class="hbtn hbtn-ghost" onclick="toggleToolsMenu()" title="Narzędzia" id="toolsMenuBtn">🛠 Narzędzia ▾</button>
       <div class="lang-dropdown" id="toolsDropdown">
+        <button onclick="toolsMenuAction('paste')">📋 Wklej nowe hasła z notatnika</button>
+        <button onclick="toolsMenuAction('batches')">🗂 Partie wklejonych haseł</button>
         <button onclick="toolsMenuAction('dup')">🔍 Znajdź duplikaty</button>
         <button onclick="toolsMenuAction('merge')">⛓ Scal hasła (ręcznie)</button>
         <button onclick="toolsMenuAction('showMerged')">🏷 Pokaż scalone z duplikatów</button>
@@ -503,6 +566,7 @@ mark{background:#ffe08a;color:var(--ink);border-radius:2px;padding:0 1px;}
 <div class="stats-bar">
   <span id="statsTotal">Ładowanie bazy danych…</span>
   <span id="stats-found"></span>
+  <span id="pendBadge" onclick="togglePendingFilter()" style="display:none"></span>
   <span id="cflBadge" onclick="cflListModal()" style="display:none;cursor:pointer;background:#fff4c2;color:#5a4400;border:1px solid #e6c84a;border-radius:10px;padding:0 8px;font-weight:600"></span>
 </div>
 
@@ -569,6 +633,7 @@ mark{background:#ffe08a;color:var(--ink);border-radius:2px;padding:0 1px;}
             <option value="la">🏛 Łacina</option>
             <option value="ru">🇷🇺 Rosyjski</option>
             <option value="es">🇪🇸 Hiszpański</option>
+            <option value="fr">🇫🇷 Francuski</option>
           </select>
         </div>
       </div>
@@ -711,6 +776,37 @@ mark{background:#ffe08a;color:var(--ink);border-radius:2px;padding:0 1px;}
   </div>
 </div>
 
+
+<!-- WKLEJANIE NOWYCH HASEŁ -->
+<div class="pz-ov" id="pzModal">
+  <div class="pz-box">
+    <div class="m-head">
+      <span class="m-title" id="pzTitle">📋 Wklej nowe hasła z notatnika</span>
+      <button class="m-close" onclick="closePaste()">✕</button>
+    </div>
+    <div class="m-body">
+      <div id="pzStep1">
+        <div class="pz-draft" id="pzDraftBanner"></div>
+        <p class="hint" style="font-style:normal;margin:0 0 8px">W notatniku zaznacz hasła (nawet kilkanaście stron), skopiuj (Ctrl+C) i wklej poniżej. Tekst możesz tu jeszcze poprawić. Zasady jak zawsze: hasła oddzielone pustymi liniami, hasło pogrubione, potem pauza i tłumaczenie.</p>
+        <div id="pzInput" contenteditable="true" spellcheck="false" onpaste="pzOnPaste(event)" oninput="clearTimeout(window._pzT);window._pzT=setTimeout(pzInputInfo,400)"></div>
+        <div class="hint" id="pzInputInfo" style="font-style:normal;margin-top:6px"></div>
+      </div>
+      <div id="pzStep2" style="display:none">
+        <div class="pz-top"><span id="pzSummary" style="margin-right:auto"></span><button class="pz-b" id="pzOnlyWarnBtn" onclick="pzToggleWarn()">Pokaż tylko z uwagami</button><button class="pz-b" onclick="pzBackToText()">← Wróć do całego tekstu</button></div>
+        <div id="pzList"></div>
+      </div>
+    </div>
+    <div class="m-foot pz-foot" id="pzFoot1">
+      <button class="btn btn-muted" onclick="closePaste()">Anuluj</button>
+      <button class="btn btn-accent" onclick="pzRecognize()">Rozpoznaj hasła →</button>
+    </div>
+    <div class="m-foot pz-foot" id="pzFoot2" style="display:none">
+      <label><input type="checkbox" id="pzBackup" checked> najpierw pobierz kopię zapasową bazy</label>
+      <button class="btn btn-muted" onclick="closePaste()">Później</button>
+      <button class="btn btn-accent" id="pzAddBtn" onclick="pzCommit()">Dodaj do słownika</button>
+    </div>
+  </div>
+</div>
 <div id="toast"><button id="toast-close" onclick="dismissToast()" title="Zamknij">✕</button><span id="toast-text"></span></div></div>
 
 <script>
@@ -788,7 +884,7 @@ let editingId=null, deleteId=null, detailId=null;
 let dupEditId=null, detailFromDup=false;
 let renderCount=50;
 const PAGE_SIZE=30;
-const LANG_LABELS={no:'Norweski',pl:'Polski',en:'Angielski',de:'Niemiecki',la:'Łacina',ru:'Rosyjski',es:'Hiszpański'};
+const LANG_LABELS={no:'Norweski',pl:'Polski',en:'Angielski',de:'Niemiecki',la:'Łacina',ru:'Rosyjski',es:'Hiszpański',fr:'Francuski'};
 function genId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
 
 // ═══════════════════════════════════════════════════════════
@@ -844,6 +940,10 @@ function onSearch(q){
     results = results.filter(e => activeLangs.has(e.lang));
   }
   
+  // Filtr „nowe – do sprawdzenia” (albo jedna partia wklejonych haseł)
+  if (showOnlyPending) {
+    results = filterBatch ? results.filter(e => e.batch === filterBatch) : results.filter(e => e.pending);
+  }
   // Apply "only unchecked" filter
   if (showOnlyUnchecked) {
     results = results.filter(e => !e.checked);
@@ -857,8 +957,8 @@ function onSearch(q){
   filtered = results;
   updateStats();
   renderList();
-  if((currentQuery||activeLangs.size>0||showOnlyUnchecked)&&filtered.length>0)openPanel();
-  else if(!currentQuery&&activeLangs.size===0&&!showOnlyUnchecked)closePanel();
+  if((currentQuery||activeLangs.size>0||showOnlyUnchecked||showOnlyPending)&&filtered.length>0)openPanel();
+  else if(!currentQuery&&activeLangs.size===0&&!showOnlyUnchecked&&!showOnlyPending)closePanel();
 }
 
 function clearSearch(){
@@ -945,8 +1045,9 @@ function updateStats(){
   const checkedCount = allEntries.filter(e => e.checked).length;
   document.getElementById('statsTotal').textContent=`Łącznie: ${allEntries.length} haseł · sprawdzone: ${checkedCount}${lastImportLabel()}`;
   const sf=document.getElementById('stats-found');
-  if(currentQuery||showOnlyUnchecked){sf.textContent=`Znaleziono: ${filtered.length}`;sf.style.display='inline';}
+  if(currentQuery||showOnlyUnchecked||showOnlyPending){sf.textContent=`Znaleziono: ${filtered.length}`;sf.style.display='inline';}
   else sf.style.display='none';
+  updatePendBadge();
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -976,7 +1077,7 @@ function renderPanel(){
     return;
   }
   list.innerHTML=filtered.slice(0,500).map(e=>`
-    <div class="panel-item ${detailId===e.id?'active':''} ${e.checked?'is-checked':''}" onclick="openDetail('${e.id}')">
+    <div class="panel-item ${detailId===e.id?'active':''} ${e.checked?'is-checked':''} ${e.pending?'is-pending':''}" onclick="openDetail('${e.id}')">
       <div class="pi-hw">${hi(e.headword,currentQuery)}${e.checked?'<span class="pi-check" title="Sprawdzone">✓</span>':''}</div>
       <div class="pi-tr">${hi(e.translation,currentQuery)}</div>
       <div class="pi-lang">${LANG_LABELS[e.lang]||e.lang}</div>
@@ -1014,7 +1115,7 @@ function openDetail(id){
             `<div class="detail-example">${esc(ex.text)}${ex.translation?`<div class="detail-ex-tr">${esc(ex.translation)}</div>`:''}</div>`
           ).join('')}</div>`
         : '';
-      return `<div class="detail-meaning"><span class="detail-meaning-n">${i+1}.</span>${esc(m.text)}${m.translation?`<div class="detail-meaning-tr">${esc(m.translation)}</div>`:''}${mExs}</div>`;
+      return `<div class="detail-meaning"><span class="detail-meaning-n">${esc(m.n||String(i+1))}.</span>${esc(m.text)}${m.translation?`<div class="detail-meaning-tr">${esc(m.translation)}</div>`:''}${mExs}</div>`;
     }).join('');
   }
   if(e.examples&&e.examples.length>0){
@@ -1025,6 +1126,7 @@ function openDetail(id){
     html+=`<div class="detail-section-title">Własne rubryki</div>`;
     html+=e.fields.map(f=>`<div class="detail-cf"><div class="detail-cf-label">${esc(f.label)}</div><div class="detail-cf-value">${esc(f.value)}</div></div>`).join('');
   }
+  html+=srcBlockHtml(e);
   document.getElementById('detailBody').innerHTML=html;
   document.getElementById('detailModal').classList.add('open');
   document.body.style.overflow='hidden';
@@ -1071,7 +1173,7 @@ function cardHtml(e){
   const q=currentQuery, lang=LANG_LABELS[e.lang]||e.lang;
   const hasMeanings=e.meanings&&e.meanings.length>0;
   const hasExamples=e.examples&&e.examples.length>0;
-  const hasBody=e.description||hasMeanings||hasExamples;
+  const hasBody=e.description||hasMeanings||hasExamples||e.src;
   const meaningsHtml = hasMeanings ? `<div class="c-meanings">${
     e.meanings.map((m,i) => {
       const mExamples = m.examples && m.examples.length > 0
@@ -1079,15 +1181,15 @@ function cardHtml(e){
             `<div class="meaning-ex-item">${hi(ex.text,q)}${ex.translation?`<div class="meaning-ex-tr">${hi(ex.translation,q)}</div>`:''}</div>`
           ).join('')}</div>`
         : '';
-      return `<div class="meaning-with-ex"><div class="meaning"><span class="meaning-n">${i+1}.</span>${hi(m.text,q)}${m.translation?`<div class="meaning-tr-disp">${hi(m.translation,q)}</div>`:''}</div>${mExamples}</div>`;
+      return `<div class="meaning-with-ex"><div class="meaning"><span class="meaning-n"${m.n&&m.n.includes('.')?' style="margin-left:14px"':''}>${esc(m.n||String(i+1))}.</span>${hi(m.text,q)}${m.translation?`<div class="meaning-tr-disp">${hi(m.translation,q)}</div>`:''}</div>${mExamples}</div>`;
     }).join('')
   }</div>` : '';
   // Top-level examples (under translation)
   const examplesHtml=hasExamples?`<div class="c-examples" style="margin-top:6px;">${e.examples.map(ex=>`<div class="example">${hi(ex.text,q)}${ex.translation?`<div class="ex-tr">${hi(ex.translation,q)}</div>`:''}</div>`).join('')}</div>`:'';
   const hasFields=e.fields&&e.fields.length>0;
   const fieldsHtml=hasFields?`<div class="c-fields" style="margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)">${e.fields.map(f=>`<div class="custom-field"><div class="cf-label">${esc(f.label)}</div><div class="cf-value">${esc(f.value)}</div></div>`).join('')}</div>`:'';
-  const bodyHtml=(hasBody||hasFields)?`<div class="card-body" id="b-${e.id}">${e.description?`<div class="c-desc">(${hi(e.description,q)})</div>`:''}${meaningsHtml}${examplesHtml}${fieldsHtml}</div>`:'';
-  return `<div class="card${e.checked?' is-checked':''}" id="c-${e.id}">
+  const bodyHtml=(hasBody||hasFields)?`<div class="card-body${showOnlyPending&&e.pending?' open':''}" id="b-${e.id}">${e.description?`<div class="c-desc">(${hi(e.description,q)})</div>`:''}${meaningsHtml}${examplesHtml}${fieldsHtml}${srcBlockHtml(e)}</div>`:'';
+  return `<div class="card${e.checked?' is-checked':''}${e.pending?' is-pending':''}" id="c-${e.id}">
     <div class="card-head" onclick="${hasBody?`toggleBody('${e.id}')`:''}" style="${!hasBody?'cursor:default':''}">
       <div style="flex:1;min-width:0">
         <div class="card-hw">${hi(e.headword,q)}</div>
@@ -1096,8 +1198,9 @@ function cardHtml(e){
       <div class="card-meta">
         <span class="lang-badge">${lang}</span>
         ${e.checked?'<span class="card-check-badge">✓ sprawdzone</span>':''}
+        ${e.pending?'<span class="card-pend-badge">● nowe – do sprawdzenia</span>':''}
         <div class="card-actions" onclick="event.stopPropagation()">
-          <button class="iBtn-check${e.checked?' checked':''}" onclick="toggleChecked('${e.id}')" title="${e.checked?'Oznacz jako niesprawdzone':'Oznacz jako sprawdzone'}">✓</button>
+          <button class="iBtn-check${e.checked?' checked':''}" onclick="toggleChecked('${e.id}')" title="${e.pending?'Sprawdzone – zdejmij oznaczenie „nowe”':e.checked?'Oznacz jako niesprawdzone':'Oznacz jako sprawdzone'}">✓</button>
           <button class="iBtn" onclick="openDetail('${e.id}')" title="Szczegóły">👁</button>
           <button class="iBtn" onclick="openEdit('${e.id}')" title="Edytuj">✏️</button>
           <button class="iBtn-danger" title="Przytrzymaj 1s żeby usunąć" 
@@ -1117,19 +1220,20 @@ function toggleBody(id){const el=document.getElementById('b-'+id);if(el)el.class
 async function toggleChecked(id){
   const e = allEntries.find(x => x.id === id);
   if(!e) return;
-  e.checked = !e.checked;
+  const wasPending=!!e.pending, wasChecked=!!e.checked;
+  if(wasPending) pendingAccept(e); else e.checked = !e.checked;
   try {
     await dbPut(e);
   } catch(err) {
-    e.checked = !e.checked; // revert on failure
+    e.checked = wasChecked; e.pending = wasPending; // revert on failure
     toast('⚠ Błąd zapisu znacznika');
     return;
   }
   // If "only unchecked" filter is active and we just checked it, remove from view
-  if(showOnlyUnchecked && e.checked){
+  if((showOnlyUnchecked && e.checked) || (showOnlyPending && !filterBatch && wasPending)){
     filtered = filtered.filter(x => x.id !== id);
     renderList();
-    if(currentQuery||activeLangs.size>0||showOnlyUnchecked) renderPanel();
+    if(currentQuery||activeLangs.size>0||showOnlyUnchecked||showOnlyPending) renderPanel();
   } else {
     // Just re-render this card in place
     const card = document.getElementById('c-'+id);
@@ -1175,7 +1279,7 @@ function openEdit(id){
   // Load top-level examples
   (e.examples||[]).forEach(ex=>addTopExample(ex.text||'', ex.translation||''));
   // Load meanings with their examples
-  (e.meanings||[]).forEach(m=>addMeaning(m.text||'', m.examples||[], m.translation||''));
+  (e.meanings||[]).forEach(m=>addMeaning(m.text||'', m.examples||[], m.translation||'', m.n||''));
   document.getElementById('fieldsList').innerHTML='';
   (e.fields||[]).forEach(f=>addCustomField(f.label||'',f.value||''));
   openModal('entryModal');
@@ -1197,7 +1301,7 @@ async function confirmDelete(){
   }
 }
 function clearForm(){['fHw','fTr'].forEach(id=>document.getElementById(id).value='');document.getElementById('fLang').value='no';document.getElementById('meaningsList').innerHTML='';document.getElementById('topExamplesList').innerHTML='';document.getElementById('fieldsList').innerHTML='';}
-function addMeaning(text='', examples=[], translation=''){
+function addMeaning(text='', examples=[], translation='', n=''){
   const list = document.getElementById('meaningsList');
   const num = list.querySelectorAll('.meaning-block').length + 1;
   const div = document.createElement('div');
@@ -1212,7 +1316,7 @@ function addMeaning(text='', examples=[], translation=''){
     </div>`).join('');
   div.innerHTML = `
     <div class="meaning-block-head">
-      <span class="meaning-block-num">Znaczenie ${num}</span>
+      <span><span class="meaning-block-num">Znaczenie ${num}</span><input class="meaning-n-in" value="${esc(n)}" placeholder="nr" title="Własny numer, np. 1.1 (puste = kolejny numer)"></span>
       <button class="sub-rm" onclick="this.closest('.meaning-block').remove();renumberMeanings()">✕ Usuń</button>
     </div>
     <div class="meaning-block-body">
@@ -1279,7 +1383,8 @@ async function saveEntry(){
       const rowTas = row.querySelectorAll('textarea');
       return {text: rowTas[0]?.value.trim()||'', translation: rowTas[1]?.value.trim()||''};
     }).filter(ex => ex.text);
-    return {text, translation:mtr, examples};
+    const mn = block.querySelector('.meaning-n-in')?.value.trim() || '';
+    return mn ? {n:mn, text, translation:mtr, examples} : {text, translation:mtr, examples};
   }).filter(m => m.text);
   // Read top-level examples (under translation)
   const examples = Array.from(document.querySelectorAll('#topExamplesList .meaning-example-row')).map(row=>{
@@ -1289,7 +1394,8 @@ async function saveEntry(){
   const fields=Array.from(document.querySelectorAll('#fieldsList .sub-item')).map(item=>{const inp=item.querySelector('input[type=text]');const ta=item.querySelector('textarea');return{label:inp?.value.trim()||'',value:ta?.value.trim()||''};}).filter(f=>f.label||f.value);
   const prevChecked = editingId ? (allEntries.find(e=>e.id===editingId)?.checked || false) : false;
   const prevEntry = editingId ? allEntries.find(e=>e.id===editingId) : null;
-  const entry={id:editingId||genId(),lang:document.getElementById('fLang').value,headword:hw,translation:tr,description:'',meanings,examples,fields,checked:prevChecked,dupMerged:prevEntry?.dupMerged||false,dupMergedAt:prevEntry?.dupMergedAt||''};
+  const entry={id:editingId||genId(),lang:document.getElementById('fLang').value,headword:hw,translation:tr,description:prevEntry?.description||'',meanings,examples,fields,checked:prevChecked,dupMerged:prevEntry?.dupMerged||false,dupMergedAt:prevEntry?.dupMergedAt||''};
+  if(prevEntry){for(const k of ['pending','batch','batchLabel','src'])if(prevEntry[k]!==undefined)entry[k]=prevEntry[k];}
   await dbPut(entry);
   if(editingId){const idx=allEntries.findIndex(e=>e.id===editingId);if(idx>=0)allEntries[idx]=entry;}
   else{allEntries.push(entry);allEntries.sort((a,b)=>a.headword.localeCompare(b.headword,undefined,{sensitivity:'base'}));}
@@ -1359,7 +1465,7 @@ async function doImport(){
   try{parsed=JSON.parse(raw);}catch(e){toast('⚠ Błąd formatu JSON');return;}
   raw=null; importFileData=null; // zwolnij pamięć po sparsowaniu
   if(!Array.isArray(parsed)){toast('⚠ Dane muszą być tablicą []');return;}
-  parsed=parsed.map(e=>({id:e.id||genId(),lang:e.lang||'no',headword:e.headword||'',translation:e.translation||'',description:e.description||'',meanings:e.meanings||[],examples:e.examples||[],fields:e.fields||[],checked:e.checked||false,dupMerged:e.dupMerged||false,dupMergedAt:e.dupMergedAt||''})).filter(e=>e.headword);
+  parsed=parsed.map(e=>({...e,id:e.id||genId(),lang:e.lang||'no',headword:e.headword||'',translation:e.translation||'',description:e.description||'',meanings:e.meanings||[],examples:e.examples||[],fields:e.fields||[],checked:e.checked||false,dupMerged:e.dupMerged||false,dupMergedAt:e.dupMergedAt||''})).filter(e=>e.headword);
   const mode=document.getElementById('importMode').value;
   const prog=document.getElementById('importProgress');
   const fill=document.getElementById('importFill');
@@ -1973,6 +2079,8 @@ function toolsMenuAction(what){
   else if(what==='showMerged') showMergedFromDup();
   else if(what==='sync') syncSettings();
   else if(what==='cfl') cflListModal();
+  else if(what==='paste') openPaste();
+  else if(what==='batches') openBatches();
 }
 document.addEventListener('click', e => {
   if (!e.target.closest('[onclick="toggleToolsMenu()"]') &&
@@ -2319,6 +2427,576 @@ function hardRefresh(){
     ? navigator.serviceWorker.getRegistrations().then(regs=>Promise.all(regs.map(r=>r.update().catch(()=>{}))))
     : Promise.resolve();
   upd.catch(()=>{}).then(()=>setTimeout(()=>window.location.reload(), 300));
+}
+
+// ═══════════════════════════════════════════════════════════
+// WKLEJANIE HASEŁ Z NOTATNIKA – rozpoznawanie (parser)
+// Linia = {segs:[{t:'tekst',b:true/false}]}  (b = pogrubione)
+// ═══════════════════════════════════════════════════════════
+const PZ = (() => {
+const DASH_MID = /\s[-–—]\s/;
+const NUM_RE = /^(\d{1,2}(?:\.\d{1,2})*)[.)]?\s+(\S.*)$/;
+
+function lineText(L){return L.segs.map(s=>s.t).join('').replace(/[   ]/g,' ').replace(/[ \t]+/g,' ').trim();}
+function boldPrefix(L){
+  // pogrubiony początek linii (pomijając spacje na początku)
+  let out='';let started=false;
+  for(const s of L.segs){
+    const t=s.t.replace(/[ ]/g,' ');
+    if(!started&&!t.trim())continue;
+    if(s.b){out+=t;started=true;}
+    else{
+      if(!started)return '';
+      // spacje między dwoma pogrubionymi kawałkami nie przerywają
+      if(!t.trim()){out+=t;continue;}
+      break;
+    }
+  }
+  return out.replace(/\s+/g,' ').trim();
+}
+function anyBold(L){return L.segs.some(s=>s.b&&s.t.trim());}
+function mkLine(segs){const L={segs};L.text=lineText(L);L.bold=boldPrefix(L);L.anyB=anyBold(L);return L;}
+
+// Podział „lewa – prawa” po pauzie. Najpierw granica pogrubienia, potem pierwsza pauza otoczona spacjami, potem pauza na końcu.
+function splitDash(L){
+  const t=L.text;
+  if(L.bold){
+    const bt=L.bold.replace(/\s*[-–—]\s*$/,'').trim();
+    if(t.startsWith(bt)){
+      let rest=t.slice(bt.length);
+      const m=/^\s*[-–—](\s+|$)/.exec(rest);
+      if(m)return {left:bt,right:rest.slice(m[0].length).trim(),dash:true,byBold:true};
+    }
+  }
+  const m=DASH_MID.exec(t);
+  if(m)return {left:t.slice(0,m.index).trim(),right:t.slice(m.index+m[0].length).trim(),dash:true,byBold:false};
+  const e2=/\s[-–—]$/.exec(t);
+  if(e2)return {left:t.slice(0,e2.index).trim(),right:'',dash:true,byBold:false};
+  return {left:t,right:'',dash:false,byBold:false};
+}
+
+const STOP={
+  no:'og er det en et ei å ikke som på til med for av jeg vi de du han hun seg har var meg deg noe noen skal kan vil fra om men så da når ble blir være gjøre',
+  en:'the and of is are was were what to in that it you he she they have has be will would with for not this at by from happened again',
+  de:'der die das und ist nicht ein eine zu den dem mit sich auf es wir sie ich du er auch wenn kann sind von',
+  la:'et est in ad non quod ex cum per sed ut qui quae quid nihil sunt esse ab de pro',
+  fr:'le la les et est un une des du de que qui ne pas pour dans en avec sur ce il elle je vous nous',
+  es:'el los las y es un una que de en por con para no se lo como más pero',
+  pl:'i w na z nie to jest się do że jak co ale o od po za przez dla jego jej ich być'
+};
+const STOPS={};for(const k in STOP)STOPS[k]=new Set(STOP[k].split(' '));
+function detectLang(s){
+  s=(s||'').toLowerCase();
+  if(/[Ѐ-ӿ]/.test(s))return 'ru';
+  if(/[ąćęłńśźż]/.test(s))return 'pl';
+  if(/[æøå]/.test(s))return 'no';
+  if(/[ß]/.test(s))return 'de';
+  if(/[ñ¿¡]/.test(s))return 'es';
+  const w=s.split(/[^a-zà-ÿ']+/).filter(Boolean);
+  const sc={};for(const k in STOPS){sc[k]=w.filter(x=>STOPS[k].has(x)).length;}
+  if(/[äöü]/.test(s))sc.de+=2;
+  if(/[éèêàçœ]/.test(s))sc.fr+=2;
+  sc.la+=2*w.filter(x=>/(orum|arum|ibus|que)$/.test(x)).length;
+  let best='no',bv=0;for(const k of ['no','en','de','la','fr','es','pl'])if(sc[k]>bv){bv=sc[k];best=k;}
+  return best;
+}
+
+// ── podział na hasła ──
+function splitEntries(lines){
+  const hasB=lines.some(L=>L.anyB);
+  const blocks=[];let cur=null,blank=0;
+  for(const L of lines){
+    if(/^§§§/.test(L.text)){if(cur){blocks.push(cur);cur=null;}blank=0;continue;}
+    if(!L.text){blank++;continue;}
+    if(!cur){cur={lines:[L],notes:[]};blank=0;continue;}
+    if(blank===0){cur.lines.push(L);continue;}
+    const startsBold=!!L.bold;
+    if(blank>=2||!hasB||startsBold){blocks.push(cur);cur={lines:[L],notes:[]};}
+    else{cur.lines.push(L);cur.notes.push('Pusta linia w środku hasła – dalsza część została dołączona do tego hasła. Jeśli to osobne hasło, podziel je.');}
+    blank=0;
+  }
+  if(cur)blocks.push(cur);
+  blocks.forEach(b=>b.hasB=hasB);
+  return blocks;
+}
+
+// ── rozbiór jednego hasła ──
+function parseBlock(block){
+  const lines=block.lines,hasB=block.hasB;
+  const warn=[...block.notes],info=[];
+  const head=lines[0];
+  const e={headword:'',translation:'',meanings:[],examples:[],fields:[],lang:'no'};
+  let i=1;
+  if(hasB&&!head.bold)warn.push('Hasło główne nie jest pogrubione.');
+  const reverse=!DASH_MID.test(head.text)&&/:$/.test(head.text)&&!/\s[-–—]$/.test(head.text);
+  if(reverse){
+    e.headword=head.text.replace(/\s*:$/,'').trim();
+    e.lang='pl';
+    const eq=[];
+    while(i<lines.length){
+      const t=lines[i].text;
+      if(NUM_RE.test(t)||t.startsWith('('))break;
+      if(splitDash(lines[i]).dash&&splitDash(lines[i]).right)break;
+      eq.push(t.replace(/[,;]\s*$/,''));i++;
+    }
+    e.translation=eq.join(', ');
+    info.push(`Kierunek odwrotny: ${eq.length} odpowiedników pod dwukropkiem → tłumaczenie.`);
+    if(!eq.length)warn.push('Dwukropek po haśle, ale pod nim brak odpowiedników.');
+  }else{
+    const d=splitDash(head);
+    e.headword=d.left;e.translation=d.right;
+    if(!d.dash&&head.bold&&head.text.length>head.bold.length&&head.text.startsWith(head.bold)){
+      e.headword=head.bold;e.translation=head.text.slice(head.bold.length).trim();
+      warn.push('Brak pauzy po haśle – rozdzielono na granicy pogrubienia.');
+    }
+    else if(!d.dash)warn.push('Brak pauzy po haśle – całość potraktowana jako hasło, bez tłumaczenia.');
+    else if(hasB&&head.bold&&!d.byBold)warn.push('Pauza nie stoi zaraz za pogrubieniem – sprawdź, gdzie kończy się hasło.');
+    e.lang=detectLang(e.headword);
+  }
+  // nawiasy zaraz pod hasłem
+  const topPar=[];
+  while(i<lines.length&&lines[i].text.startsWith('(')){topPar.push(lines[i]);i++;}
+  const rest=lines.slice(i);
+  const hasNum=rest.some(L=>NUM_RE.test(L.text));
+  const parInner=L=>{const t=L.text;const closed=/\)\s*[.,;]?$/.test(t);if(!closed)warn.push(`Niedomknięty nawias: „${t.slice(0,40)}${t.length>40?'…':''}”`);return t.replace(/^\(\s*/,'').replace(/\s*\)\s*[.,;]?$/,'').trim();};
+  let verbPar=null;
+  if(topPar.length>=2||(topPar.length===1&&hasNum)){verbPar=topPar.shift();}
+  if(verbPar){
+    e.fields.push({label:'verbbøyning',value:parInner(verbPar)});
+    info.push('Pierwszy nawias rozpoznany jako formy czasownika (rubryka „verbbøyning”).');
+  }
+  for(const P of topPar)e.meanings.push({text:parInner(P),translation:'',examples:[]});
+
+  let cur=null,lastEx=null;const nums=[];
+  const addEx=ex=>{(cur?cur.examples:e.examples).push(ex);lastEx=ex;};
+  for(const L of rest){
+    const t=L.text;
+    const nm=NUM_RE.exec(t);
+    if(nm){
+      const body=mkLine(stripPrefix(L.segs,t.length-nm[2].length));
+      const d=splitDash(body);
+      const useSplit=d.dash&&(d.byBold||(!hasB&&d.right));
+      cur={n:nm[1],text:useSplit?d.left:body.text,translation:useSplit?d.right:'',examples:[]};
+      e.meanings.push(cur);nums.push(nm[1]);lastEx=null;continue;
+    }
+    if(t.startsWith('(')){
+      const inner=parInner(L);
+      if(lastEx&&!lastEx.translation){lastEx.translation='('+inner+')';continue;}
+      if(cur&&!cur.examples.length){cur.text+=' — '+inner;continue;}
+      if(cur){cur.examples.push({text:'('+inner+')',translation:''});continue;}
+      e.meanings.push({text:inner,translation:'',examples:[]});lastEx=null;continue;
+    }
+    const d=splitDash(L);
+    if(d.dash&&d.byBold){addEx({text:d.left,translation:d.right});continue;}
+    if(d.dash&&d.right&&!/^[-–—]/.test(t)){
+      if(hasB&&!L.anyB)warn.push(`Przykład z pauzą bez pogrubienia – rozdzielony na przykład i tłumaczenie: „${t.slice(0,50)}${t.length>50?'…':''}”`);
+      addEx({text:d.left,translation:d.right});continue;
+    }
+    addEx({text:d.dash&&!d.right?d.left:t,translation:''});
+  }
+  // numeracja
+  const seq=checkNumbering(nums);if(seq)warn.push(seq);
+  if(lines.length>45)warn.push(`Bardzo długie hasło (${lines.length} linii) – może to kilka sklejonych haseł.`);
+  if(!e.headword)warn.push('Puste hasło główne.');
+  if(/\)/.test(e.headword)&&!/\(/.test(e.headword))warn.push('W haśle jest „)” bez „(”.');
+  // pusty klucz meaning.n gdy numeracja zwykła i ciągła – wtedy aplikacja numeruje sama
+  if(e.meanings.every((m,k)=>!m.n||m.n===String(k+1)))e.meanings.forEach(m=>{delete m.n;});
+  return {entry:e,warn,info};
+}
+function stripPrefix(segs,n){
+  // usuń pierwsze n znaków tekstu (po normalizacji spacji wiodących)
+  const out=[];let skip=n,lead=true;
+  for(const s of segs){
+    let t=s.t.replace(/[ ]/g,' ');
+    if(lead){const tt=t.replace(/^\s+/,'');if(!tt){continue;}t=tt;lead=false;}
+    if(skip>0){
+      // licz znaki ze ściśniętymi spacjami
+      let k=0,c=0;while(k<t.length&&c<skip){if(t[k]===' '&&t[k+1]===' '){k++;continue;}k++;c++;}
+      skip-=c;t=t.slice(k);
+    }
+    if(t)out.push({t,b:s.b});
+  }
+  return out;
+}
+function checkNumbering(nums){
+  let top=0,sub=0;
+  for(const n of nums){
+    const p=n.split('.').map(Number);
+    if(p.length===1){
+      if(p[0]!==top+1)return `Numeracja znaczeń: po ${top||'początku'} jest ${n} (oczekiwano ${top+1}).`;
+      top=p[0];sub=0;
+    }else{
+      if(p[0]!==top&&!(p[0]===top+1&&p[1]===1))return `Numeracja: ${n} nie pasuje do znaczenia ${top}.`;
+      if(p[0]===top+1){top=p[0];sub=0;}
+      if(p[1]!==sub+1)return `Numeracja: po ${top}.${sub||''} jest ${n}.`.replace('.:',':');
+      sub=p[1];
+    }
+  }
+  return '';
+}
+
+// ── zapis źródła (do porównania przy sprawdzaniu): **pogrubione** ──
+function linesToSrc(lines){
+  return lines.map(L=>{let o='';for(const s of L.segs){const t=s.t.replace(/ /g,' ');if(s.b&&t.trim()){const m=/^(\s*)(.*?)(\s*)$/.exec(t);o+=m[1]+'**'+m[2]+'**'+m[3];}else o+=t;}return o.replace(/\*\*(\s*)\*\*/g,'$1').replace(/\s+/g,' ').trim();}).join('\n');
+}
+function srcToLines(src){
+  return src.split('\n').map(row=>{const segs=[];row.split(/(\*\*[^*]*\*\*)/).forEach(p=>{if(!p)return;if(/^\*\*[^*]*\*\*$/.test(p))segs.push({t:p.slice(2,-2),b:true});else segs.push({t:p,b:false});});return mkLine(segs);});
+}
+
+function parseLines(lines){return splitEntries(lines).map(b=>{const r=parseBlock(b);r.lines=b.lines;r.src=linesToSrc(b.lines);return r;});}
+
+return {mkLine,splitEntries,parseBlock,parseLines,detectLang,linesToSrc,srcToLines,lineText};
+})();
+
+// ═══════════════════════════════════════════════════════════
+// WKLEJANIE NOWYCH HASEŁ Z NOTATNIKA – okno, podgląd, partie
+// ═══════════════════════════════════════════════════════════
+let showOnlyPending=false, filterBatch=null;
+let pzItems=[], pzStep=1, pzOnlyWarn=false, pzSeq=0;
+const PZ_DRAFT='slownik_pz_draft';
+const PZ_BLOCK=/^(P|DIV|LI|H1|H2|H3|H4|H5|H6|BLOCKQUOTE|TR|PRE|UL|OL|TABLE|SECTION|ARTICLE)$/;
+
+function pzIsBold(el){
+  if(el.nodeType!==1)return null;
+  if(/^(B|STRONG)$/.test(el.tagName))return true;
+  const fw=(el.style&&el.style.fontWeight)||'';
+  if(fw){if(fw==='bold'||fw==='bolder'||parseInt(fw)>=600)return true;if(fw==='normal'||parseInt(fw)<600)return false;}
+  return null;
+}
+// HTML (z notatnika, Worda, OneNote…) → linie z oznaczeniem pogrubienia
+function pzHtmlToLines(root){
+  const lines=[];let segs=[];
+  const push=()=>{lines.push(PZ.mkLine(segs));segs=[];};
+  const hasContent=()=>segs.some(s=>s.t.replace(/ /g,' ').trim());
+  function walk(node,bold,pre){
+    for(const ch of node.childNodes){
+      if(ch.nodeType===3){let t=ch.nodeValue;if(!pre)t=t.replace(/[\r\n]+/g,' ');else{const parts=t.split(/\r?\n/);parts.forEach((p,k)=>{if(k)push();if(p)segs.push({t:p,b:bold});});continue;}if(t)segs.push({t,b:bold});continue;}
+      if(ch.nodeType!==1)continue;
+      const tag=ch.tagName;
+      if(/^(SCRIPT|STYLE|META|TITLE|HEAD|O:P)$/.test(tag))continue;
+      if(tag==='BR'){push();continue;}
+      const bb=pzIsBold(ch);const b=bb===null?bold:bb;
+      if(PZ_BLOCK.test(tag)){
+        if(hasContent())push();
+        const before=lines.length;
+        walk(ch,b,pre||tag==='PRE');
+        if(hasContent())push();
+        else if(lines.length===before&&!/^(UL|OL|TABLE|TR)$/.test(tag)){segs=[];push();}
+        else segs=[];
+      }else walk(ch,b,pre);
+    }
+  }
+  walk(root,false,false);
+  if(hasContent())push();
+  return lines;
+}
+function pzTextToLines(t){return t.replace(/\r/g,'').split('\n').map(r=>PZ.mkLine([{t:r,b:false}]));}
+function pzLinesToHtml(lines){
+  return lines.map(L=>{const h=L.segs.map(s=>s.b&&s.t.trim()?`<b>${esc(s.t)}</b>`:esc(s.t)).join('');return `<div>${h.trim()?h:'<br>'}</div>`;}).join('');
+}
+function pzSrcHtml(src){return pzLinesToHtml(PZ.srcToLines(src||''));}
+
+function pzNorm(s){return (s||'').toLowerCase().replace(/\s*[-–—:]\s*$/,'').replace(/\s+/g,' ').trim();}
+
+// ── okno ──
+function openPaste(){
+  closeToolsMenu&&closeToolsMenu();
+  pzStep=1;pzOnlyWarn=false;
+  document.getElementById('pzInput').innerHTML='';
+  const d=pzLoadDraft();
+  const bn=document.getElementById('pzDraftBanner');
+  if(d&&d.items&&d.items.length){
+    const w=new Date(d.when);
+    bn.innerHTML=`<span>Masz niedokończone wklejanie: <b>${d.items.length}</b> haseł (${w.toLocaleDateString('pl-PL')} ${w.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})}).</span><span><button class="btn btn-accent" onclick="pzResumeDraft()">Wróć do niego</button> <button class="btn btn-muted" onclick="pzDropDraft()">Odrzuć</button></span>`;
+    bn.style.display='flex';
+  }else bn.style.display='none';
+  pzShowStep(1);
+  document.getElementById('pzModal').classList.add('open');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>document.getElementById('pzInput').focus(),150);
+}
+function closePaste(){
+  if(pzStep===2&&pzItems.length)pzSaveDraft();
+  document.getElementById('pzModal').classList.remove('open');
+  document.body.style.overflow='';
+  if(pzStep===2&&pzItems.length)toast('Niedokończone wklejanie zapamiętane – wróć przez 🛠 Narzędzia → Wklej nowe hasła',5000);
+}
+function pzShowStep(n){
+  pzStep=n;
+  document.getElementById('pzStep1').style.display=n===1?'':'none';
+  document.getElementById('pzStep2').style.display=n===2?'':'none';
+  document.getElementById('pzFoot1').style.display=n===1?'':'none';
+  document.getElementById('pzFoot2').style.display=n===2?'':'none';
+  document.getElementById('pzTitle').textContent=n===1?'📋 Wklej nowe hasła z notatnika':'📋 Sprawdź rozpoznane hasła';
+}
+function pzOnPaste(ev){
+  const cd=ev.clipboardData;if(!cd)return;
+  ev.preventDefault();
+  const html=cd.getData('text/html'),txt=cd.getData('text/plain');
+  let lines;
+  if(html){const doc=new DOMParser().parseFromString(html,'text/html');lines=pzHtmlToLines(doc.body);}
+  else lines=pzTextToLines(txt||'');
+  // obetnij puste linie na początku i końcu
+  while(lines.length&&!lines[0].text)lines.shift();
+  while(lines.length&&!lines[lines.length-1].text)lines.pop();
+  const sel=window.getSelection();
+  const box=document.getElementById('pzInput');
+  if(sel.rangeCount&&box.contains(sel.anchorNode)&&box.textContent.trim()){
+    document.execCommand('insertHTML',false,pzLinesToHtml(lines));
+  }else box.innerHTML=pzLinesToHtml(lines);
+  pzInputInfo();
+}
+function pzInputInfo(){
+  const lines=pzHtmlToLines(document.getElementById('pzInput'));
+  const n=PZ.splitEntries(lines).length;
+  const b=lines.some(L=>L.anyB);
+  document.getElementById('pzInputInfo').innerHTML=lines.some(L=>L.text)
+    ?`Około <b>${n}</b> haseł. ${b?'Pogrubienia są widoczne ✓':'<span style="color:#a15c00">⚠ Nie widać żadnych pogrubień – hasła podzielę tylko po pustych liniach, a przykładów nie rozróżnię. Skopiuj tekst wprost z notatnika.</span>'}`:'';
+}
+function pzRecognize(){
+  const lines=pzHtmlToLines(document.getElementById('pzInput'));
+  if(!lines.some(L=>L.text)){toast('⚠ Najpierw wklej tekst z notatnika');return;}
+  pzItems=PZ.parseLines(lines).map(pzMkItem);
+  pzShowStep(2);pzRender();pzSaveDraft();
+  document.getElementById('pzList').scrollTop=0;
+}
+function pzMkItem(r){return {k:++pzSeq,src:r.src,entry:r.entry,warn:r.warn,info:r.info,lang:r.entry.lang,skip:false,edit:false};}
+function pzBackToText(){
+  const src=pzItems.map(it=>it.src).join('\n\n\n');
+  document.getElementById('pzInput').innerHTML=pzSrcHtml(src);
+  pzShowStep(1);pzInputInfo();
+}
+
+// ── duplikaty ──
+function pzDupWarn(){
+  const idx=new Map();
+  for(const e of allEntries){const k=pzNorm(e.headword);if(!idx.has(k))idx.set(k,[]);idx.get(k).push(e);}
+  const seen=new Map();
+  for(const it of pzItems){
+    it.dup=[];it.dupIn=null;
+    const k=pzNorm(it.entry.headword);
+    if(!k)continue;
+    it.dup=(idx.get(k)||[]).slice(0,3);
+    if(!it.skip){if(seen.has(k))it.dupIn=seen.get(k);else seen.set(k,it.k);}
+  }
+}
+function pzAllWarn(it){
+  const w=[...it.warn];
+  if(it.dup&&it.dup.length)w.push(`Takie hasło już jest w słowniku: ${it.dup.map(e=>`„${e.headword}” – ${(e.translation||'').slice(0,40)||'(bez tłumaczenia)'}`).join('; ')}. Jeśli to to samo, możesz je pominąć i uzupełnić istniejące.`);
+  if(it.dupIn)w.push(`To samo hasło jest już wyżej w tej partii (nr ${pzItems.findIndex(x=>x.k===it.dupIn)+1}).`);
+  return w;
+}
+
+// ── podgląd jednego hasła (tak jak będzie w słowniku) ──
+function pzPreviewHtml(e){
+  let h=`<div class="pz-pv-hw">${esc(e.headword)||'<i>(puste)</i>'}</div>`;
+  h+=`<div class="pz-pv-tr">${e.translation?esc(e.translation):'<span class="pz-empty">— bez tłumaczenia —</span>'}</div>`;
+  if(e.meanings.length)h+=`<div class="pz-pv-sec">Znaczenia</div>`+e.meanings.map((m,i)=>`<div class="pz-pv-m"><span class="pz-pv-n${m.n&&m.n.includes('.')?' sub':''}">${esc(m.n||String(i+1))}.</span> ${esc(m.text)}${m.translation?`<div class="pz-pv-ext">${esc(m.translation)}</div>`:''}${m.examples.map(x=>`<div class="pz-pv-ex">${esc(x.text)}${x.translation?`<div class="pz-pv-ext">${esc(x.translation)}</div>`:''}</div>`).join('')}</div>`).join('');
+  if(e.examples.length)h+=`<div class="pz-pv-sec">Przykłady użycia</div>`+e.examples.map(x=>`<div class="pz-pv-ex">${esc(x.text)}${x.translation?`<div class="pz-pv-ext">${esc(x.translation)}</div>`:''}</div>`).join('');
+  if(e.fields.length)h+=e.fields.map(f=>`<div class="pz-pv-f"><b>${esc(f.label)}:</b> ${esc(f.value)}</div>`).join('');
+  return h;
+}
+function pzLangSel(it){
+  return `<select class="pz-lang" onchange="pzSetLang(${it.k},this.value)">${Object.keys(LANG_LABELS).map(k=>`<option value="${k}"${it.lang===k?' selected':''}>${LANG_LABELS[k]}</option>`).join('')}</select>`;
+}
+function pzItemHtml(it,i){
+  const w=pzAllWarn(it);
+  const cls=it.skip?'skip':(w.length?'warn':'ok');
+  return `<div class="pz-item ${cls}" id="pz-${it.k}">
+    <div class="pz-ih">
+      <span class="pz-no">${i+1}</span>
+      <span class="pz-ihw">${esc(it.entry.headword)}</span>
+      ${w.length&&!it.skip?`<span class="pz-wb">⚠ ${w.length}</span>`:''}${it.skip?'<span class="pz-sb">pominięte</span>':''}
+      <span class="pz-ib">
+        ${pzLangSel(it)}
+        ${i>0?`<button class="pz-b" onclick="pzMergePrev(${it.k})" title="Dołącz to hasło do poprzedniego (gdy jedno hasło zostało rozbite)">⤒ Połącz z poprzednim</button>`:''}
+        <button class="pz-b" onclick="pzToggleSkip(${it.k})">${it.skip?'↺ Przywróć':'⊘ Pomiń'}</button>
+      </span>
+    </div>
+    ${w.length&&!it.skip?`<ul class="pz-w">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    ${it.info.length&&!it.skip?`<ul class="pz-inf">${it.info.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    <div class="pz-cols">
+      <div class="pz-col">
+        <div class="pz-ct">Tekst z notatnika ${it.edit?'':`<button class="pz-b" onclick="pzEdit(${it.k})">✎ Popraw</button>`}</div>
+        <div class="pz-src${it.edit?' editing':''}" id="pzs-${it.k}" ${it.edit?'contenteditable="true"':''}>${pzSrcHtml(it.src)}</div>
+        ${it.edit?`<div class="pz-eb"><button class="btn btn-accent" onclick="pzReparse(${it.k})">↻ Przelicz</button><button class="btn btn-muted" onclick="pzSplitAtCursor(${it.k})" title="Postaw kursor w linii, od której zaczyna się drugie hasło">✂ Podziel od linii z kursorem</button><button class="btn btn-muted" onclick="pzCancelEdit(${it.k})">Anuluj</button><span class="hint" style="margin:0">Ctrl+B – pogrubienie. Pusta linia + pogrubione słowo = nowe hasło.</span></div>`:''}
+      </div>
+      <div class="pz-col"><div class="pz-ct">Tak będzie w słowniku</div><div class="pz-pv">${pzPreviewHtml(it.entry)}</div></div>
+    </div>
+  </div>`;
+}
+function pzRender(){
+  pzDupWarn();
+  const act=pzItems.filter(it=>!it.skip);
+  const nw=act.filter(it=>pzAllWarn(it).length).length;
+  document.getElementById('pzSummary').innerHTML=`Rozpoznano <b>${pzItems.length}</b> haseł · <span style="color:#a15c00">⚠ z uwagami: <b>${nw}</b></span>${pzItems.length-act.length?` · pominięte: ${pzItems.length-act.length}`:''}`;
+  const ow=document.getElementById('pzOnlyWarnBtn');ow.classList.toggle('on',pzOnlyWarn);ow.textContent=pzOnlyWarn?'Pokaż wszystkie':'Pokaż tylko z uwagami';
+  const list=document.getElementById('pzList');
+  const html=pzItems.map((it,i)=>(!pzOnlyWarn||it.edit||(!it.skip&&pzAllWarn(it).length))?pzItemHtml(it,i):'').join('');
+  list.innerHTML=html||'<div class="center-msg"><p>Brak haseł z uwagami 👍</p></div>';
+  document.getElementById('pzAddBtn').textContent=`Dodaj ${act.length} haseł do słownika`;
+}
+function pzRerenderItem(k){
+  const i=pzItems.findIndex(x=>x.k===k);if(i<0)return;
+  const el=document.getElementById('pz-'+k);
+  pzDupWarn();
+  if(el){const t=document.createElement('div');t.innerHTML=pzItemHtml(pzItems[i],i);el.replaceWith(t.firstElementChild);}
+  pzRenderSummaryOnly();
+}
+function pzRenderSummaryOnly(){
+  const act=pzItems.filter(it=>!it.skip);
+  const nw=act.filter(it=>pzAllWarn(it).length).length;
+  document.getElementById('pzSummary').innerHTML=`Rozpoznano <b>${pzItems.length}</b> haseł · <span style="color:#a15c00">⚠ z uwagami: <b>${nw}</b></span>${pzItems.length-act.length?` · pominięte: ${pzItems.length-act.length}`:''}`;
+  document.getElementById('pzAddBtn').textContent=`Dodaj ${act.length} haseł do słownika`;
+}
+function pzToggleWarn(){pzOnlyWarn=!pzOnlyWarn;pzRender();}
+function pzSetLang(k,v){const it=pzItems.find(x=>x.k===k);if(it){it.lang=v;pzSaveDraft();}}
+function pzToggleSkip(k){const it=pzItems.find(x=>x.k===k);if(!it)return;it.skip=!it.skip;pzRender();pzSaveDraft();}
+function pzEdit(k){const it=pzItems.find(x=>x.k===k);if(!it)return;it.edit=true;pzRerenderItem(k);const el=document.getElementById('pzs-'+k);if(el){el.focus();}}
+function pzCancelEdit(k){const it=pzItems.find(x=>x.k===k);if(!it)return;it.edit=false;pzRerenderItem(k);}
+function pzReplace(k,srcs){
+  const i=pzItems.findIndex(x=>x.k===k);if(i<0)return;
+  const old=pzItems[i];
+  const out=[];
+  for(const src of srcs){
+    const lines=PZ.srcToLines(src);
+    const rs=PZ.parseLines(lines);
+    rs.forEach(r=>{const it=pzMkItem(r);if(rs.length===1&&srcs.length===1&&old.lang!==old.entry.lang&&pzNorm(r.entry.headword)===pzNorm(old.entry.headword))it.lang=old.lang;out.push(it);});
+  }
+  if(!out.length){pzItems.splice(i,1);}else pzItems.splice(i,1,...out);
+  pzRender();pzSaveDraft();
+  const f=out[0]&&document.getElementById('pz-'+out[0].k);if(f)f.scrollIntoView({block:'nearest'});
+  if(out.length>1)toast(`Podzielono na ${out.length} hasła`);
+}
+function pzEditedSrc(k){const el=document.getElementById('pzs-'+k);return el?PZ.linesToSrc(pzHtmlToLines(el)):'';}
+function pzReparse(k){pzReplace(k,[pzEditedSrc(k)]);}
+function pzSplitAtCursor(k){
+  const el=document.getElementById('pzs-'+k);if(!el)return;
+  const sel=window.getSelection();
+  let n=sel.rangeCount?sel.anchorNode:null;
+  while(n&&n.parentNode!==el)n=n.parentNode;
+  if(!n||!el.contains(n)){toast('Postaw kursor w linii, od której ma się zaczynać drugie hasło');return;}
+  const rows=[...el.childNodes];const at=rows.indexOf(n);
+  if(at<=0){toast('Kursor stoi w pierwszej linii – nie ma czego dzielić');return;}
+  const a=document.createElement('div'),b=document.createElement('div');
+  rows.slice(0,at).forEach(r=>a.appendChild(r.cloneNode(true)));rows.slice(at).forEach(r=>b.appendChild(r.cloneNode(true)));
+  pzReplace(k,[PZ.linesToSrc(pzHtmlToLines(a)),PZ.linesToSrc(pzHtmlToLines(b))]);
+}
+function pzMergePrev(k){
+  const i=pzItems.findIndex(x=>x.k===k);if(i<=0)return;
+  const prev=pzItems[i-1],cur=pzItems[i];
+  const src=prev.src+'\n'+cur.src;
+  // jedno hasło: bez pustej linii między częściami
+  const lines=PZ.srcToLines(src);
+  const block={lines:lines.filter(L=>L.text),notes:[],hasB:lines.some(L=>L.anyB)};
+  const r=PZ.parseBlock(block);r.src=PZ.linesToSrc(block.lines);
+  const it=pzMkItem(r);it.lang=prev.lang;
+  pzItems.splice(i-1,2,it);pzRender();pzSaveDraft();
+  const f=document.getElementById('pz-'+it.k);if(f)f.scrollIntoView({block:'nearest'});
+}
+
+// ── zapis szkicu (żeby nic nie zginęło przy zamknięciu okna) ──
+function pzSaveDraft(){try{localStorage.setItem(PZ_DRAFT,JSON.stringify({when:Date.now(),items:pzItems.map(it=>({src:it.src,lang:it.lang,skip:it.skip}))}));}catch(e){}}
+function pzLoadDraft(){try{return JSON.parse(localStorage.getItem(PZ_DRAFT)||'null');}catch(e){return null;}}
+function pzClearDraft(){try{localStorage.removeItem(PZ_DRAFT);}catch(e){}}
+function pzResumeDraft(){
+  const d=pzLoadDraft();if(!d)return;
+  pzItems=[];
+  for(const x of d.items){const rs=PZ.parseLines(PZ.srcToLines(x.src));rs.forEach(r=>{const it=pzMkItem(r);if(rs.length===1)it.lang=x.lang||it.lang;it.skip=!!x.skip;pzItems.push(it);});}
+  document.getElementById('pzDraftBanner').style.display='none';
+  pzShowStep(2);pzRender();
+}
+function pzDropDraft(){pzClearDraft();document.getElementById('pzDraftBanner').style.display='none';}
+
+// ── dodanie do słownika ──
+async function pzBackupDownload(){
+  const all=await dbGetAll();
+  const now=new Date(),pad=n=>String(n).padStart(2,'0');
+  const fname=`slownik_${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}_przed-wklejeniem.json`;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(all,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+async function pzCommit(){
+  if(pzItems.some(it=>it.edit)){toast('⚠ Najpierw zakończ poprawianie (↻ Przelicz albo Anuluj)');return;}
+  const act=pzItems.filter(it=>!it.skip&&it.entry.headword);
+  if(!act.length){toast('⚠ Nie ma haseł do dodania');return;}
+  const btn=document.getElementById('pzAddBtn');btn.disabled=true;
+  try{
+    if(document.getElementById('pzBackup').checked){await pzBackupDownload();}
+    const now=new Date();
+    const batch='imp-'+now.getTime().toString(36);
+    const label=now.toLocaleDateString('pl-PL')+' '+now.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
+    const entries=act.map(it=>{
+      const e=JSON.parse(JSON.stringify(it.entry));
+      return {id:genId(),lang:it.lang,headword:e.headword,translation:e.translation,description:'',meanings:e.meanings,examples:e.examples,fields:e.fields,checked:false,dupMerged:false,dupMergedAt:'',pending:true,batch,batchLabel:label,src:it.src};
+    });
+    await dbBulkPut(entries);
+    allEntries=allEntries.concat(entries);
+    allEntries.sort((a,b)=>a.headword.localeCompare(b.headword,undefined,{sensitivity:'base'}));
+    pzClearDraft();pzItems=[];
+    document.getElementById('pzModal').classList.remove('open');document.body.style.overflow='';
+    // pokaż od razu tę partię do sprawdzenia
+    showOnlyPending=true;filterBatch=batch;
+    document.getElementById('searchInput').value='';
+    onSearch('');
+    toast(`✓ Dodano ${entries.length} haseł – oznaczone jako „nowe – do sprawdzenia”`,6000);
+  }catch(err){console.error(err);toast('⚠ Błąd zapisu: '+err.message);}
+  finally{btn.disabled=false;}
+}
+
+// ── filtr „do sprawdzenia” i partie ──
+function pendingCount(){let n=0;for(const e of allEntries)if(e.pending)n++;return n;}
+function updatePendBadge(){
+  const b=document.getElementById('pendBadge');if(!b)return;
+  const n=pendingCount();
+  if(!n&&!showOnlyPending){b.style.display='none';return;}
+  b.style.display='';
+  b.classList.toggle('on',showOnlyPending);
+  const bl=filterBatch?allEntries.find(e=>e.batch===filterBatch):null;
+  b.textContent=showOnlyPending?`● do sprawdzenia: ${n}${bl?` · partia ${bl.batchLabel}`:''}  ✕`:`● do sprawdzenia: ${n}`;
+  b.title=showOnlyPending?'Kliknij, żeby wyłączyć filtr':'Pokaż tylko nowe hasła do sprawdzenia';
+}
+function togglePendingFilter(){
+  showOnlyPending=!showOnlyPending;filterBatch=null;
+  onSearch(document.getElementById('searchInput').value);
+}
+function pendingAccept(e){e.pending=false;e.checked=true;}
+
+function openBatches(){
+  closeToolsMenu&&closeToolsMenu();
+  const g=new Map();
+  for(const e of allEntries){if(!e.batch)continue;if(!g.has(e.batch))g.set(e.batch,{label:e.batchLabel||e.batch,n:0,p:0});const x=g.get(e.batch);x.n++;if(e.pending)x.p++;}
+  const rows=[...g.entries()].sort((a,b)=>b[0].localeCompare(a[0]));
+  const body=rows.length?rows.map(([id,x])=>`<div class="pz-bt" id="bt-${id}"><div><b>${esc(x.label)}</b><br><span class="hint" style="margin:0;font-style:normal">${x.n} haseł · do sprawdzenia: <b>${x.p}</b> · sprawdzone: ${x.n-x.p}</span></div><div class="pz-btb"><button class="btn btn-muted" onclick="showBatch('${id}')">Pokaż</button><button class="btn btn-danger" onclick="askUndoBatch('${id}')">Cofnij partię</button></div></div>`).join('')
+    :'<p class="hint">Nie ma jeszcze żadnych partii wklejonych z notatnika.</p>';
+  syModal('🗂 Partie wklejonych haseł',`<p class="hint" style="font-style:normal;margin-bottom:10px">„Cofnij partię” usuwa ze słownika wszystkie hasła z tej partii (także te już sprawdzone) – na wszystkich urządzeniach.</p>${body}`,`<button class="btn btn-muted" onclick="closeModal('syModal')">Zamknij</button>`);
+}
+function showBatch(id){
+  closeModal('syModal');
+  showOnlyPending=true;filterBatch=id;
+  document.getElementById('searchInput').value='';
+  // partia: pokaż wszystkie jej hasła, także już sprawdzone
+  onSearch('');
+}
+function askUndoBatch(id){
+  const ent=allEntries.filter(e=>e.batch===id);
+  const chk=ent.filter(e=>!e.pending).length;
+  const row=document.getElementById('bt-'+id);if(!row)return;
+  row.querySelector('.pz-btb').innerHTML=`<span style="font-size:.85rem">Usunąć <b>${ent.length}</b> haseł${chk?` (w tym ${chk} sprawdzonych)`:''}?</span><button class="btn btn-danger" onclick="undoBatch('${id}')">Tak, usuń</button><button class="btn btn-muted" onclick="openBatches()">Nie</button>`;
+}
+async function undoBatch(id){
+  const ids=allEntries.filter(e=>e.batch===id).map(e=>e.id);
+  for(const x of ids)await dbDelete(x);
+  const s=new Set(ids);allEntries=allEntries.filter(e=>!s.has(e.id));
+  if(filterBatch===id){filterBatch=null;showOnlyPending=false;}
+  onSearch(document.getElementById('searchInput').value);
+  openBatches();
+  toast(`Usunięto partię (${ids.length} haseł)`);
+}
+function srcBlockHtml(e){
+  if(!e.src)return '';
+  return `<details class="pz-orig"${e.pending?' open':''}><summary>Oryginał z notatnika${e.batchLabel?` · wklejone ${esc(e.batchLabel)}`:''}</summary><div class="pz-orig-b">${pzSrcHtml(e.src)}</div></details>`;
 }
 
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}
